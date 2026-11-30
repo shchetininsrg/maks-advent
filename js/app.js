@@ -64,17 +64,18 @@
   };
 
   const defaultState = {
-    mode: 'demo', // 'demo' = all 31 days scratchable immediately; 'calendar' = locked by currentSimDay
-    currentSimDay: 15,
+    mode: 'calendar',
+    currentSimDay: 1,
     activeFilter: 'all',
     selectedCoin: 'gold',
     openedDays: [],
     claimedDays: []
   };
 
+  let activeUser = null;
+  let pendingUnlockDay = null;
   let state = loadState();
   let activeModalDay = null;
-  let catClicks = 0;
 
   // Coin Cursor DOM
   const coinCursorEl = document.getElementById('scratch-coin-cursor');
@@ -163,6 +164,81 @@
     } catch {
       // Ignore storage quota errors
     }
+    if (activeUser && window.MaksAuth) {
+      const updated = window.MaksAuth.updateProgress(activeUser.token, state.openedDays, state.claimedDays);
+      if (updated && updated.profile) {
+        activeUser = updated.profile;
+        renderPersonalAccessUI(updated.personalUrl);
+      }
+    }
+  }
+
+  function renderPersonalAccessUI(explicitUrl) {
+    const guestView = document.getElementById('access-guest-view');
+    const userView = document.getElementById('access-user-view');
+    const phoneEl = document.getElementById('access-user-phone');
+    const urlEl = document.getElementById('access-personal-url');
+    const tgBtn = document.getElementById('tg-personal-link-btn');
+    if (!guestView || !userView) return;
+
+    if (!activeUser) {
+      guestView.hidden = false;
+      userView.hidden = true;
+      return;
+    }
+
+    guestView.hidden = true;
+    userView.hidden = false;
+    const personalUrl =
+      explicitUrl ||
+      (window.MaksAuth
+        ? window.MaksAuth.buildPersonalUrl(activeUser.token, state.openedDays, state.claimedDays)
+        : window.location.href);
+
+    if (phoneEl) phoneEl.textContent = activeUser.phoneMasked || 'Персональный доступ';
+    if (urlEl) urlEl.textContent = personalUrl;
+    if (tgBtn) {
+      const shareText = encodeURIComponent('Моя персональная ссылка на новогодний адвент-календарь Квартала МАКС:');
+      tgBtn.href = `https://t.me/share/url?url=${encodeURIComponent(personalUrl)}&text=${shareText}`;
+    }
+
+    // Prefill prize booking & VIP forms with user's phone/name
+    const claimPhone = document.getElementById('claim-phone');
+    const claimName = document.getElementById('claim-name');
+    const vipPhone = document.getElementById('vip-phone');
+    const vipName = document.getElementById('vip-name');
+    if (activeUser.phoneFormatted) {
+      if (claimPhone && !claimPhone.value) claimPhone.value = activeUser.phoneFormatted;
+      if (vipPhone && !vipPhone.value) vipPhone.value = activeUser.phoneFormatted;
+    }
+    if (activeUser.name) {
+      if (claimName && !claimName.value) claimName.value = activeUser.name;
+      if (vipName && !vipName.value) vipName.value = activeUser.name;
+    }
+  }
+
+  function openAuthModal(targetDay = null) {
+    pendingUnlockDay = targetDay;
+    const backdrop = document.getElementById('auth-modal-backdrop');
+    const form = document.getElementById('auth-phone-form');
+    const successView = document.getElementById('auth-success-view');
+    const errEl = document.getElementById('auth-form-error');
+    if (!backdrop) return;
+    if (form) form.hidden = false;
+    if (successView) successView.hidden = true;
+    if (errEl) errEl.textContent = '';
+    backdrop.classList.add('is-open');
+    document.body.style.overflow = 'hidden';
+    setTimeout(() => {
+      document.getElementById('auth-phone-input')?.focus();
+    }, 120);
+  }
+
+  function closeAuthModal() {
+    const backdrop = document.getElementById('auth-modal-backdrop');
+    if (!backdrop) return;
+    backdrop.classList.remove('is-open');
+    document.body.style.overflow = '';
   }
 
   function showToast(message) {
@@ -188,8 +264,9 @@
   }
 
   function isDayUnlocked(day) {
-    if (state.mode === 'demo') return true;
-    return day <= state.currentSimDay;
+    const cfg = window.MAKS_ADVENT_CONFIG || { unlockedUntilDay: 1, extraUnlockedDays: [] };
+    if (day <= (cfg.unlockedUntilDay || 1)) return true;
+    return Array.isArray(cfg.extraUnlockedDays) && cfg.extraUnlockedDays.includes(day);
   }
 
   function isDayOpened(day) {
@@ -597,6 +674,10 @@
         triggerLockedFeedback(cell, gift, clientX, clientY);
         return false;
       }
+      if (!activeUser) {
+        openAuthModal(gift.day);
+        return false;
+      }
 
       // Cache rect ONCE on stroke start -> ZERO synchronous layout reflows during touchmove!
       cachedRect = canvas.getBoundingClientRect();
@@ -712,6 +793,10 @@
       }
       if (!isDayUnlocked(gift.day)) {
         triggerLockedFeedback(cell, gift);
+        return;
+      }
+      if (!activeUser) {
+        openAuthModal(gift.day);
         return;
       }
 
@@ -901,7 +986,7 @@
     window.MaksAudio.playLocked();
     window.MaksFX.spawnFrostTap(cx, cy);
     showToast(
-      `Скретч-ячейка ${gift.dateLabel} откроется позже! Передвиньте слайдер даты или включите «Демо-доступ: все 31».`
+      `Ячейка ${gift.dateLabel} пока закрыта — подарок откроется ${gift.dateLabel}!`
     );
   }
 
@@ -1443,19 +1528,125 @@
       new ResizeObserver(scheduleRepaint).observe(gridEl);
     }
 
+    // Phone Registration & Personal Link Events
+    document.getElementById('open-auth-modal-btn')?.addEventListener('click', () => openAuthModal(null));
+    document.getElementById('auth-modal-close-btn')?.addEventListener('click', closeAuthModal);
+    document.getElementById('auth-modal-backdrop')?.addEventListener('click', (e) => {
+      if (e.target === e.currentTarget) closeAuthModal();
+    });
+
+    const authPhoneInput = document.getElementById('auth-phone-input');
+    if (authPhoneInput && window.MaksAuth) {
+      authPhoneInput.addEventListener('input', () => {
+        authPhoneInput.value = window.MaksAuth.formatPhoneMask(authPhoneInput.value);
+      });
+    }
+
+    const copyLinkHelper = () => {
+      if (!activeUser || !window.MaksAuth) return;
+      const url = window.MaksAuth.buildPersonalUrl(activeUser.token, state.openedDays, state.claimedDays);
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(url).catch(() => {});
+      }
+      window.MaksAudio.playSparkle();
+      showToast('Персональная ссылка скопирована! Сохраните её, чтобы следить за прогрессом.');
+    };
+
+    document.getElementById('copy-personal-link-btn')?.addEventListener('click', copyLinkHelper);
+    document.getElementById('auth-success-copy-btn')?.addEventListener('click', copyLinkHelper);
+
+    document.getElementById('logout-user-btn')?.addEventListener('click', () => {
+      if (window.MaksAuth) window.MaksAuth.logout();
+      activeUser = null;
+      state.openedDays = [];
+      state.claimedDays = [];
+      renderPersonalAccessUI();
+      updateProgressUI();
+      buildCalendarGrid();
+      openAuthModal(null);
+    });
+
+    document.getElementById('auth-continue-btn')?.addEventListener('click', () => {
+      closeAuthModal();
+      const dayToFocus = pendingUnlockDay || 1;
+      pendingUnlockDay = null;
+      const targetCell = gridEl?.querySelector(`.advent-cell[data-day="${dayToFocus}"]`);
+      if (targetCell) {
+        targetCell.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      }
+    });
+
+    const authForm = document.getElementById('auth-phone-form');
+    if (authForm && window.MaksAuth) {
+      authForm.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const errEl = document.getElementById('auth-form-error');
+        const phone = document.getElementById('auth-phone-input')?.value || '';
+        const name = document.getElementById('auth-name-input')?.value || '';
+        const policyAccepted = Boolean(document.getElementById('auth-consent-policy')?.checked);
+        const marketingAccepted = Boolean(document.getElementById('auth-consent-marketing')?.checked);
+
+        try {
+          if (errEl) errEl.textContent = '';
+          const { profile, personalUrl } = await window.MaksAuth.registerUser({
+            phone,
+            name,
+            policyAccepted,
+            marketingAccepted
+          });
+          activeUser = profile;
+          state.openedDays = Array.isArray(profile.openedDays) ? [...profile.openedDays] : [];
+          state.claimedDays = Array.isArray(profile.claimedDays) ? [...profile.claimedDays] : [];
+
+          renderPersonalAccessUI(personalUrl);
+          updateProgressUI();
+          buildCalendarGrid();
+
+          authForm.hidden = true;
+          const successView = document.getElementById('auth-success-view');
+          const successUrlEl = document.getElementById('auth-success-url');
+          const successTgBtn = document.getElementById('auth-success-tg-btn');
+          if (successUrlEl) successUrlEl.textContent = personalUrl;
+          if (successTgBtn) {
+            const shareText = encodeURIComponent('Моя персональная ссылка на новогодний адвент-календарь Квартала МАКС:');
+            successTgBtn.href = `https://t.me/share/url?url=${encodeURIComponent(personalUrl)}&text=${shareText}`;
+          }
+          if (successView) successView.hidden = false;
+          window.MaksAudio.playSparkle();
+          showToast('Доступ открыт! Персональная ссылка создана и сохранена в адресной строке.');
+        } catch (err) {
+          if (errEl) errEl.textContent = err.message || 'Проверьте номер телефона и согласия';
+        }
+      });
+    }
+
     // Keyboard Escape close
     window.addEventListener('keydown', (e) => {
       if (e.key === 'Escape') {
         closePrizeModal();
         closeDrawer();
+        closeAuthModal();
       }
     });
   }
 
   function init() {
+    // Resolve existing participant from personal URL (?u=...) or saved session
+    if (window.MaksAuth) {
+      activeUser = window.MaksAuth.resolveInitialUser();
+      if (activeUser) {
+        state.openedDays = Array.isArray(activeUser.openedDays) ? [...activeUser.openedDays] : [];
+        state.claimedDays = Array.isArray(activeUser.claimedDays) ? [...activeUser.claimedDays] : [];
+      } else {
+        state.openedDays = [];
+        state.claimedDays = [];
+      }
+    }
+
     window.MaksFX.init();
     if (window.MaksGyro) window.MaksGyro.init();
     applySelectedCoinUI();
+    renderPersonalAccessUI();
     updateModeControlsUI();
     updateFilterChipsUI();
     updateProgressUI();

@@ -204,7 +204,47 @@
             <span class="stamp-box-head__seal">2026</span>
             <div>
               <strong>Новогодний скретч-адвент МАКС</strong>
-              <span>Стирайте красные и золотые марки монеткой — под каждой спрятан подарок</span>
+              <span>Ячейки открываются каждый день с 1 по 31 декабря — сегодня доступна 1 декабря</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Personal Access & Persistent Link Bar -->
+        <div class="personal-access-bar" id="personal-access-bar">
+          <!-- Guest state (before phone registration) -->
+          <div class="personal-access-bar__guest" id="access-guest-view">
+            <div class="personal-access-bar__info">
+              <strong>Сохраните свой прогресс и подарки</strong>
+              <span>Введите номер телефона — вы получите персональную ссылку, чтобы отслеживать открытые ячейки в любое время</span>
+            </div>
+            <button type="button" class="maks-btn maks-btn--pill maks-btn--sm personal-access-btn" id="open-auth-modal-btn">
+              <span class="maks-btn__dot"></span>
+              <span>Войти по номеру</span>
+            </button>
+          </div>
+
+          <!-- Registered state (with personal link & 1-click copy / Telegram save) -->
+          <div class="personal-access-bar__user" id="access-user-view" hidden>
+            <div class="personal-access-bar__meta">
+              <span class="personal-access-pill" id="access-user-phone">+7 (999) ***-**-00</span>
+              <span class="personal-access-url" id="access-personal-url">https://shchetininsrg.github.io/maks-advent/</span>
+            </div>
+            <div class="personal-access-actions">
+              <button type="button" class="personal-action-btn personal-action-btn--gold" id="copy-personal-link-btn">
+                Скопировать ссылку
+              </button>
+              <a
+                href="#"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="personal-action-btn"
+                id="tg-personal-link-btn"
+              >
+                Сохранить в Telegram
+              </a>
+              <button type="button" class="personal-action-btn personal-action-btn--ghost" id="logout-user-btn" title="Войти с другим номером">
+                Сменить номер
+              </button>
             </div>
           </div>
         </div>
@@ -421,10 +461,106 @@
     </div>
   </aside>
 
+  <!-- Phone Registration & Personal Link Modal -->
+  <div class="modal-backdrop" id="auth-modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="auth-modal-title">
+    <div class="auth-modal">
+      <button type="button" class="prize-modal__close" id="auth-modal-close-btn" aria-label="Закрыть окно">×</button>
+
+      <div class="auth-modal__head">
+        <span class="auth-modal__badge">ПЕРСОНАЛЬНЫЙ ДОСТУП · МАКС 2026</span>
+        <h3 class="auth-modal__title" id="auth-modal-title">Войдите по номеру телефона</h3>
+        <p class="auth-modal__sub">
+          Мы создадим для вас персональную ссылку — по ней вы сможете в любой день вернуться к календарю и увидеть все свои открытые подарки.
+        </p>
+      </div>
+
+      <div class="auth-modal__body">
+        <form class="maks-form" id="auth-phone-form">
+          <div class="maks-field">
+            <label for="auth-phone-input">Номер телефона *</label>
+            <input
+              type="tel"
+              id="auth-phone-input"
+              name="phone"
+              inputmode="tel"
+              autocomplete="tel"
+              placeholder="+7 (999) 000-00-00"
+              required
+            />
+          </div>
+
+          <div class="maks-field">
+            <label for="auth-name-input">Как к вам обращаться (необязательно)</label>
+            <input
+              type="text"
+              id="auth-name-input"
+              name="name"
+              autocomplete="given-name"
+              placeholder="Александр"
+            />
+          </div>
+
+          <div class="auth-consents">
+            <label class="maks-checkbox">
+              <input type="checkbox" id="auth-consent-policy" required />
+              <span>
+                Соглашаюсь с <a href="https://макс.рф/" target="_blank" rel="noopener noreferrer">Политикой обработки персональных данных</a> ООО «СЗ «Творчество в Слободе»
+              </span>
+            </label>
+            <label class="maks-checkbox">
+              <input type="checkbox" id="auth-consent-marketing" required />
+              <span>
+                Соглашаюсь на получение информационно-рекламной рассылки, новостей акции и отправку персональной ссылки на адвент-календарь
+              </span>
+            </label>
+          </div>
+
+          <div class="auth-modal__error" id="auth-form-error" role="alert"></div>
+
+          <button type="submit" class="maks-btn maks-btn--pill maks-btn--lg maks-btn--red" style="width: 100%;">
+            <span class="maks-btn__dot"></span>
+            <span>Получить персональную ссылку</span>
+          </button>
+        </form>
+
+        <!-- Post-registration confirmation with personal link -->
+        <div class="auth-modal__success" id="auth-success-view" hidden>
+          <div class="auth-success-icon">✓</div>
+          <h4>Персональная ссылка готова!</h4>
+          <p>
+            Сохраните её в закладки или отправьте себе в Telegram — ваш прогресс и открытые ячейки будут привязаны к этой ссылке.
+          </p>
+          <div class="auth-link-box">
+            <code id="auth-success-url">https://shchetininsrg.github.io/maks-advent/</code>
+            <button type="button" class="maks-btn maks-btn--sm maks-btn--bordo" id="auth-success-copy-btn">
+              Копировать
+            </button>
+          </div>
+          <div class="auth-success-actions">
+            <a
+              href="#"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="maks-btn maks-btn--pill maks-btn--white"
+              id="auth-success-tg-btn"
+            >
+              Отправить себе в Telegram
+            </a>
+            <button type="button" class="maks-btn maks-btn--pill maks-btn--red" id="auth-continue-btn">
+              <span class="maks-btn__dot"></span>
+              <span>Открыть 1 декабря</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
   <!-- Toast Notification Stack -->
   <div class="toast-stack" id="toast-stack" aria-live="polite"></div>
 
   <script src="js/gifts.js" defer></script>
+  <script src="js/auth.js" defer></script>
   <script src="js/haptics.js" defer></script>
   <script src="js/audio.js" defer></script>
   <script src="js/effects.js" defer></script>
