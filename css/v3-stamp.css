@@ -1,0 +1,420 @@
+/* ==========================================================================
+   КВАРТАЛ МАКС · V3 CRIMSON STAMP EDITION
+   Luxury Matte Crimson Velvet Paper & Champagne Gold Postage-Stamp Advent Box
+   - Exact 7×8 asymmetric architectural layout (56 slots, 31 days, 0 gaps)
+   - Alternating postage-stamp scalloped edges & soft-rounded tactile cards
+   - Centered semicircular thumb-pull notch on every card
+   - Brushed champagne-gold hero milestone cards (5, 10, 15, 20)
+   ========================================================================== */
+
+.stamp-box-shell {
+  position: relative;
+  margin-top: 22px;
+  padding: clamp(18px, 3vw, 42px);
+  background:
+    radial-gradient(circle at 18% 12%, rgba(206, 36, 44, 0.42) 0%, transparent 55%),
+    radial-gradient(circle at 86% 88%, rgba(72, 4, 9, 0.65) 0%, transparent 60%),
+    linear-gradient(145deg, #a6141a 0%, #8c0f14 48%, #730a0f 100%);
+  border: 1px solid rgba(236, 212, 161, 0.22);
+  box-shadow:
+    0 32px 72px rgba(42, 3, 8, 0.42),
+    inset 0 1px 0 rgba(255, 226, 200, 0.16),
+    inset 0 0 80px rgba(45, 2, 6, 0.45);
+}
+
+/* Subtle tactile crimson paper grain overlay */
+.stamp-box-shell::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.18;
+  background-image: radial-gradient(rgba(255, 238, 220, 0.25) 0.6px, transparent 0.6px);
+  background-size: 6px 6px;
+}
+
+.stamp-box-head {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px 20px;
+  margin-bottom: clamp(16px, 2.2vw, 28px);
+  padding-bottom: 16px;
+  border-bottom: 1px solid rgba(236, 212, 161, 0.2);
+}
+
+.stamp-box-head__title {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  color: #f8ecd5;
+}
+
+.stamp-box-head__seal {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: linear-gradient(145deg, #f3dfb3 0%, #d8b574 55%, #b88c48 100%);
+  color: #7c0c11;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 6px 16px rgba(42, 3, 8, 0.42), inset 0 1px 0 rgba(255, 250, 236, 0.7);
+  flex-shrink: 0;
+}
+
+.stamp-box-head__title strong {
+  display: block;
+  font-size: clamp(16px, 1.8vw, 22px);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: #fff6e6;
+}
+
+.stamp-box-head__title span {
+  display: block;
+  font-size: 12px;
+  color: rgba(248, 232, 200, 0.78);
+}
+
+/* Filter chips restyled for Crimson & Champagne Gold board */
+.stamp-box-shell .chips-row {
+  position: relative;
+  z-index: 2;
+  margin-bottom: clamp(18px, 2.2vw, 28px);
+}
+
+.stamp-box-shell .maks-chip {
+  background: rgba(58, 5, 10, 0.45);
+  border: 1px solid rgba(236, 212, 161, 0.28);
+  color: #f9eed9;
+}
+
+.stamp-box-shell .maks-chip:hover {
+  border-color: #ecd4a1;
+  background: rgba(236, 212, 161, 0.16);
+}
+
+.stamp-box-shell .maks-chip.is-selected {
+  background: linear-gradient(135deg, #f1dbb0 0%, #d7b272 100%);
+  border-color: #f6e4bd;
+  color: #7a0c11;
+  font-weight: 700;
+}
+
+/* ==========================================================================
+   EXACT 7 × 8 CRIMSON STAMP GRID (Matches Reference Image 1:1!)
+   ========================================================================== */
+
+.advent-grid--stamp {
+  position: relative;
+  z-index: 2;
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  grid-auto-rows: clamp(104px, 10.6vw, 152px);
+  gap: clamp(8px, 1vw, 14px);
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 4px;
+  background: transparent;
+  border: none;
+}
+
+.advent-grid--stamp .advent-cell {
+  position: relative;
+  min-height: 0;
+  height: 100%;
+  perspective: none;
+  contain: layout paint;
+  background: transparent;
+  border: none;
+}
+
+.advent-grid--stamp .advent-cell__stage {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  transform-style: flat;
+}
+
+/* Exact Reference Coordinates when Filter = "all" (Desktop & Tablet > 780px) */
+@media (min-width: 781px) {
+  .advent-grid--stamp:not(.is-filtered) .advent-cell[data-day="1"]  { grid-column: 1 / span 1; grid-row: 1 / span 1; }
+  .advent-grid--stamp:not(.is-filtered) .advent-cell[data-day="2"]  { grid-column: 2 / span 1; grid-row: 1 / span 1; }
+  .advent-grid--stamp:not(.is-filtered) .advent-cell[data-day="3"]  { grid-column: 3 / span 1; grid-row: 1 / span 1; }
+  .advent-grid--stamp:not(.is-filtered) .advent-cell[data-day="4"]  { grid-column: 4 / span 2; grid-row: 1 / span 1; }
+  .advent-grid--stamp:not(.is-filtered) .advent-cell[data-day="5"]  { grid-column: 6 / span 2; grid-row: 1 / span 2; }
+
+  .advent-grid--stamp:not(.is-filtered) .advent-cell[data-day="10"] { grid-column: 1 / span 3; grid-row: 2 / span 2; }
+  .advent-grid--stamp:not(.is-filtered) .advent-cell[data-day="8"]  { grid-column: 4 / span 1; grid-row: 2 / span 1; }
+  .advent-grid--stamp:not(.is-filtered) .advent-cell[data-day="7"]  { grid-column: 5 / span 1; grid-row: 2 / span 2; }
+  .advent-grid--stamp:not(.is-filtered) .advent-cell[data-day="9"]  { grid-column: 4 / span 1; grid-row: 3 / span 1; }
+  .advent-grid--stamp:not(.is-filtered) .advent-cell[data-day="6"]  { grid-column: 6 / span 2; grid-row: 3 / span 1; }
+
+  .advent-grid--stamp:not(.is-filtered) .advent-cell[data-day="12"] { grid-column: 1 / span 1; grid-row: 4 / span 2; }
+  .advent-grid--stamp:not(.is-filtered) .advent-cell[data-day="11"] { grid-column: 2 / span 2; grid-row: 4 / span 1; }
+  .advent-grid--stamp:not(.is-filtered) .advent-cell[data-day="15"] { grid-column: 4 / span 2; grid-row: 4 / span 3; }
+  .advent-grid--stamp:not(.is-filtered) .advent-cell[data-day="16"] { grid-column: 6 / span 1; grid-row: 4 / span 1; }
+  .advent-grid--stamp:not(.is-filtered) .advent-cell[data-day="17"] { grid-column: 7 / span 1; grid-row: 4 / span 1; }
+
+  .advent-grid--stamp:not(.is-filtered) .advent-cell[data-day="14"] { grid-column: 2 / span 2; grid-row: 5 / span 2; }
+  .advent-grid--stamp:not(.is-filtered) .advent-cell[data-day="18"] { grid-column: 6 / span 1; grid-row: 5 / span 1; }
+  .advent-grid--stamp:not(.is-filtered) .advent-cell[data-day="19"] { grid-column: 7 / span 1; grid-row: 5 / span 1; }
+
+  .advent-grid--stamp:not(.is-filtered) .advent-cell[data-day="13"] { grid-column: 1 / span 1; grid-row: 6 / span 1; }
+  .advent-grid--stamp:not(.is-filtered) .advent-cell[data-day="20"] { grid-column: 6 / span 2; grid-row: 6 / span 2; }
+
+  .advent-grid--stamp:not(.is-filtered) .advent-cell[data-day="21"] { grid-column: 1 / span 1; grid-row: 7 / span 1; }
+  .advent-grid--stamp:not(.is-filtered) .advent-cell[data-day="22"] { grid-column: 2 / span 1; grid-row: 7 / span 1; }
+  .advent-grid--stamp:not(.is-filtered) .advent-cell[data-day="23"] { grid-column: 3 / span 1; grid-row: 7 / span 1; }
+  .advent-grid--stamp:not(.is-filtered) .advent-cell[data-day="24"] { grid-column: 4 / span 1; grid-row: 7 / span 1; }
+  .advent-grid--stamp:not(.is-filtered) .advent-cell[data-day="25"] { grid-column: 5 / span 1; grid-row: 7 / span 1; }
+
+  .advent-grid--stamp:not(.is-filtered) .advent-cell[data-day="26"] { grid-column: 1 / span 1; grid-row: 8 / span 1; }
+  .advent-grid--stamp:not(.is-filtered) .advent-cell[data-day="27"] { grid-column: 2 / span 1; grid-row: 8 / span 1; }
+  .advent-grid--stamp:not(.is-filtered) .advent-cell[data-day="28"] { grid-column: 3 / span 1; grid-row: 8 / span 1; }
+  .advent-grid--stamp:not(.is-filtered) .advent-cell[data-day="29"] { grid-column: 4 / span 1; grid-row: 8 / span 1; }
+  .advent-grid--stamp:not(.is-filtered) .advent-cell[data-day="30"] { grid-column: 5 / span 1; grid-row: 8 / span 1; }
+  .advent-grid--stamp:not(.is-filtered) .advent-cell[data-day="31"] { grid-column: 6 / span 2; grid-row: 8 / span 1; }
+
+  /* Filtered view: neat 4-col dense grid */
+  .advent-grid--stamp.is-filtered {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    grid-auto-rows: 175px;
+  }
+}
+
+/* ==========================================================================
+   RECESSED VELVET POCKET INTERIOR (Revealed Under Scratched Stamp!)
+   ========================================================================== */
+
+.advent-grid--stamp .advent-cell__inside {
+  position: absolute;
+  inset: 8px;
+  border-radius: 7px;
+  background: radial-gradient(circle at 50% 35%, #49070d 0%, #280206 72%, #190103 100%);
+  color: #fff6e6;
+  border: 1px solid rgba(236, 212, 161, 0.34);
+  padding: 10px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  overflow: hidden;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.16s ease;
+  box-shadow:
+    inset 0 12px 22px rgba(0, 0, 0, 0.65),
+    inset 0 0 0 1px rgba(236, 212, 161, 0.14);
+}
+
+.advent-grid--stamp .advent-cell.is-scratched .advent-cell__inside,
+.advent-grid--stamp .advent-cell.is-opened .advent-cell__inside {
+  opacity: 1;
+  visibility: visible;
+}
+
+.advent-grid--stamp .advent-cell.is-opened .advent-cell__inside {
+  inset: 4px;
+}
+
+.advent-grid--stamp .advent-cell.is-gold-card .advent-cell__inside {
+  background: radial-gradient(circle at 50% 30%, #5c0c13 0%, #2f0308 75%, #1d0104 100%);
+  border-color: rgba(236, 212, 161, 0.65);
+}
+
+.advent-grid--stamp .advent-cell.is-opened .advent-cell__inside {
+  cursor: pointer;
+  border-color: rgba(236, 212, 161, 0.7);
+}
+
+.advent-grid--stamp .advent-cell__inside-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 4px;
+}
+
+.advent-grid--stamp .inside-day-tag {
+  background: linear-gradient(135deg, #ecd4a1 0%, #cda562 100%);
+  color: #6f090e;
+  font-size: 9px;
+  font-weight: 800;
+  padding: 2px 6px;
+  border-radius: 999px;
+  letter-spacing: 0.03em;
+}
+
+.advent-grid--stamp .inside-claimed-tag {
+  color: #ecd4a1;
+  font-size: 8.5px;
+  font-weight: 700;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.advent-grid--stamp .advent-cell__inside-thumb {
+  flex: 1 1 auto;
+  min-height: 36px;
+  height: auto;
+  margin: 6px 0;
+  border-radius: 4px;
+  border: 1px solid rgba(236, 212, 161, 0.28);
+  overflow: hidden;
+  background: #220206;
+}
+
+.advent-grid--stamp .advent-cell__inside-thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.advent-grid--stamp .inside-prize-badge {
+  display: inline-block;
+  font-size: 8.5px;
+  font-weight: 700;
+  padding: 2px 6px;
+  border-radius: 999px;
+  background: #b8141b;
+  color: #fff6e6;
+  margin-bottom: 3px;
+}
+
+.advent-grid--stamp .inside-prize-title {
+  color: #fff7ea;
+  font-size: 11px;
+  font-weight: 600;
+  line-height: 1.15;
+  margin-bottom: 2px;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.advent-grid--stamp .advent-cell.is-large-card .inside-prize-title {
+  font-size: 15px;
+  -webkit-line-clamp: 3;
+}
+
+.advent-grid--stamp .inside-prize-action {
+  color: #ecd4a1;
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+}
+
+/* ==========================================================================
+   SCRATCH LAYER FOR STAMP & NOTCHED PAPER CARDS
+   ========================================================================== */
+
+.advent-grid--stamp .scratch-layer {
+  inset: 0;
+  overflow: visible;
+  background: transparent;
+  box-shadow: none !important;
+}
+
+/* Baked 3D shadows live inside Canvas 2D for 60 FPS on desktop & mobile — pure smooth lift on hover */
+@media (min-width: 781px) {
+  .advent-grid--stamp .scratch-canvas {
+    transition: transform 0.22s var(--ease-door);
+  }
+  .advent-grid--stamp .advent-cell:not(.is-locked):not(.is-opened):hover .scratch-canvas {
+    transform: translateY(-2px);
+  }
+}
+
+.advent-grid--stamp .scratch-holo,
+.advent-grid--stamp .scratch-sheen {
+  display: none;
+}
+
+.advent-grid--stamp .scratch-meter {
+  left: 10px;
+  right: 10px;
+  bottom: 6px;
+  height: 4px;
+  border-radius: 999px;
+  overflow: hidden;
+  background: rgba(30, 2, 5, 0.52);
+}
+
+.advent-grid--stamp .scratch-meter__fill {
+  background: linear-gradient(90deg, #ecd4a1 0%, #fff4d6 100%);
+}
+
+.advent-grid--stamp .scratch-quick-btn {
+  right: 10px;
+  bottom: 10px;
+  background: rgba(45, 3, 7, 0.82);
+  border-color: rgba(236, 212, 161, 0.55);
+  color: #f3dfb3;
+}
+
+.advent-grid--stamp .scratch-quick-btn:hover {
+  background: #ecd4a1;
+  color: #7c0c11;
+}
+
+/* ==========================================================================
+   MOBILE ADAPTIVE STAMP BENTO GRID (<= 780px, 3 Columns, Zero Gaps!)
+   ========================================================================== */
+
+@media (max-width: 780px) {
+  .stamp-box-shell {
+    padding: 14px 10px 18px;
+  }
+  .stamp-box-head {
+    margin-bottom: 14px;
+    padding-bottom: 12px;
+  }
+  .advent-grid--stamp {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-auto-rows: 112px;
+    grid-auto-flow: dense;
+    gap: 8px;
+    padding: 2px;
+  }
+  /* Preserve iconic milestone hero cards & asymmetric rhythm on phones */
+  .advent-grid--stamp:not(.is-filtered) .advent-cell[data-day="4"],
+  .advent-grid--stamp:not(.is-filtered) .advent-cell[data-day="6"],
+  .advent-grid--stamp:not(.is-filtered) .advent-cell[data-day="11"],
+  .advent-grid--stamp:not(.is-filtered) .advent-cell[data-day="31"] {
+    grid-column: span 2;
+  }
+  .advent-grid--stamp:not(.is-filtered) .advent-cell[data-day="7"],
+  .advent-grid--stamp:not(.is-filtered) .advent-cell[data-day="12"] {
+    grid-row: span 2;
+  }
+  .advent-grid--stamp:not(.is-filtered) .advent-cell[data-day="5"],
+  .advent-grid--stamp:not(.is-filtered) .advent-cell[data-day="10"],
+  .advent-grid--stamp:not(.is-filtered) .advent-cell[data-day="14"],
+  .advent-grid--stamp:not(.is-filtered) .advent-cell[data-day="15"],
+  .advent-grid--stamp:not(.is-filtered) .advent-cell[data-day="20"] {
+    grid-column: span 2;
+    grid-row: span 2;
+  }
+  .advent-grid--stamp .advent-cell__inside {
+    inset: 7px;
+    padding: 7px;
+    box-shadow: inset 0 6px 12px rgba(0, 0, 0, 0.5);
+  }
+  .advent-grid--stamp .advent-cell.is-opened .advent-cell__inside {
+    inset: 2px;
+  }
+  .advent-grid--stamp .inside-prize-title {
+    font-size: 10px;
+  }
+  .advent-grid--stamp .inside-prize-action {
+    display: none;
+  }
+}

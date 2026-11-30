@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 160" width="160" height="160">
+  <defs>
+    <linearGradient id="goldRim" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#fff5cc"/>
+      <stop offset="28%" stop-color="#ffd166"/>
+      <stop offset="55%" stop-color="#d98218"/>
+      <stop offset="82%" stop-color="#ffdf8e"/>
+      <stop offset="100%" stop-color="#8c4e06"/>
+    </linearGradient>
+    <radialGradient id="bordoFace" cx="35%" cy="30%" r="70%">
+      <stop offset="0%" stop-color="#5c0830"/>
+      <stop offset="55%" stop-color="#330219"/>
+      <stop offset="100%" stop-color="#19000c"/>
+    </radialGradient>
+    <linearGradient id="sheen" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.45"/>
+      <stop offset="40%" stop-color="#ffffff" stop-opacity="0"/>
+      <stop offset="70%" stop-color="#ffd166" stop-opacity="0.18"/>
+      <stop offset="100%" stop-color="#ffffff" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+  <!-- Outer Gold Milled Rim -->
+  <circle cx="80" cy="80" r="76" fill="url(#goldRim)" stroke="#7a4204" stroke-width="2"/>
+  <!-- Reeded Coin Edge Notches -->
+  <circle cx="80" cy="80" r="71.5" fill="none" stroke="#8a4b06" stroke-opacity="0.55" stroke-width="4" stroke-dasharray="2.4 3.2"/>
+  <circle cx="80" cy="80" r="66" fill="url(#goldRim)"/>
+  <!-- Recessed Deep Burgundy Enamel Core -->
+  <circle cx="80" cy="80" r="60" fill="url(#bordoFace)" stroke="#ffd166" stroke-width="2"/>
+  <!-- Subtle Architectural Chevron Ring -->
+  <circle cx="80" cy="80" r="53" fill="none" stroke="#ffd166" stroke-opacity="0.38" stroke-width="1" stroke-dasharray="4 3"/>
+  <!-- Top & Bottom Engraved Micro-Markings -->
+  <text x="80" y="42" text-anchor="middle" fill="#ffd166" font-family="Onest, Arial, sans-serif" font-size="10.5" font-weight="800" letter-spacing="2.8">КВАРТАЛ</text>
+  <text x="80" y="126" text-anchor="middle" fill="#ffd166" font-family="Onest, Arial, sans-serif" font-size="11" font-weight="800" letter-spacing="3">★ 2026 ★</text>
+  <!-- Center Embossed Electric-Red & Gold МАКС Wordmark -->
+  <rect x="26" y="57" width="108" height="44" fill="#ff0b17" stroke="#ffd166" stroke-width="1.6"/>
+  <text x="80" y="88" text-anchor="middle" fill="#ffffff" font-family="Onest, Arial Black, sans-serif" font-size="29" font-weight="900" letter-spacing="-0.5">МАКС</text>
+  <!-- Specular Metallic Gloss Sweep -->
+  <circle cx="80" cy="80" r="74" fill="url(#sheen)"/>
+</svg>

@@ -1,0 +1,570 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#330219" />
+  <title>МАКС · Новогодний Адвент-Календарь 1–31 декабря | Квартал максималистов</title>
+  <meta
+    name="description"
+    content="Интерактивный новогодний адвент-календарь Квартала МАКС (Тюменская слобода). Открывайте ячейки с 1 по 31 декабря и забирайте скидки до 700 000 ₽, паркинг, ремонт и подарки от «Максим»."
+  />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700;800;900&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="css/tokens.css" />
+  <link rel="stylesheet" href="css/styles.css" />
+  <link rel="stylesheet" href="css/v3-stamp.css" />
+</head>
+<body>
+  <!-- Interactive Special Effects Layers -->
+  <canvas id="snow-canvas" aria-hidden="true"></canvas>
+  <canvas id="fx-canvas" aria-hidden="true"></canvas>
+
+  <!-- Floating 3D Branded Scratch Coin ("Фирменная монетка МАКС") -->
+  <div class="scratch-coin-cursor" id="scratch-coin-cursor" aria-hidden="true">
+    <img id="scratch-coin-img" src="assets/images/coin-gold.svg" alt="" />
+  </div>
+
+  <!-- Top Dark Burgundy Promo Ribbon (Exact макс.рф top bar) -->
+  <div class="top-ribbon" id="top-ribbon">
+    <div class="top-ribbon__inner">
+      <div class="top-ribbon__dots" aria-hidden="true">
+        <span></span><span></span>
+      </div>
+
+      <div class="top-ribbon__center">
+        <span>МАКС-АДВЕНТ 2026</span>
+        <span class="top-ribbon__chevron" aria-hidden="true">
+          <svg width="56" height="16" viewBox="0 0 56 16" fill="none">
+            <path d="M2 1L9 8L2 15" stroke="#ff0b17" stroke-width="1.4" />
+            <path d="M23 1L33 15M33 1L23 15" stroke="#ff0b17" stroke-width="1.4" />
+            <path d="M54 1L47 8L54 15" stroke="#ff0b17" stroke-width="1.4" />
+          </svg>
+        </span>
+        <span>31 ДЕНЬ ПОДАРКОВ И ВЫГОДЫ</span>
+      </div>
+
+      <div class="top-ribbon__actions">
+        <a href="#calendar" class="maks-btn maks-btn--pill maks-btn--sm maks-btn--ghost-dark">
+          <span class="maks-btn__dot"></span>
+          <span>К подаркам</span>
+        </a>
+        <button class="top-ribbon__close" id="ribbon-close-btn" aria-label="Скрыть верхнюю полосу">×</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Split Two-Island Floating Header (Exact макс.рф #330219 0px islands) -->
+  <header class="site-header">
+    <div class="site-header__inner">
+      <nav class="header-island" aria-label="Основная навигация">
+        <a href="#top" class="header-island__cell header-island__brand">МАКС</a>
+        <a href="#calendar" class="header-island__cell">
+          <svg width="14" height="10" viewBox="0 0 14 10" fill="none" aria-hidden="true">
+            <line y1="1.5" x2="14" y2="1.5" stroke="currentColor" stroke-width="1.6" />
+            <line y1="8.5" x2="14" y2="8.5" stroke="currentColor" stroke-width="1.6" />
+          </svg>
+          <span>Календарь 1–31</span>
+        </a>
+        <a href="#prizes" class="header-island__cell header-island__hide-md" id="nav-my-prizes">Мои призы</a>
+        <a href="#vip-form" class="header-island__cell header-island__hide-md">Выбрать квартиру</a>
+      </nav>
+
+      <div class="header-island">
+        <a href="tel:+73452539845" class="header-island__cell header-island__hide-md">+7 (3452) 53-98-45</a>
+        <button
+          type="button"
+          class="header-island__icon-btn is-active"
+          id="toggle-snow-btn"
+          title="Включить / выключить снегопад"
+          aria-label="Переключить снегопад"
+        >
+          <span aria-hidden="true">❄</span>
+          <span class="header-island__hide-md">Снег</span>
+        </button>
+        <button
+          type="button"
+          class="header-island__icon-btn is-active"
+          id="toggle-sound-btn"
+          title="Включить / выключить звук эффектов"
+          aria-label="Переключить звук"
+        >
+          <span aria-hidden="true">♪</span>
+          <span class="header-island__hide-md">Звук</span>
+        </button>
+        <label
+          class="header-island__icon-btn is-active header-haptic-label"
+          id="toggle-haptic-btn"
+          title="Включить / выключить вибрацию (iPhone Taptic / Android)"
+        >
+          <input type="checkbox" switch checked class="header-haptic-switch" id="header-haptic-input" aria-label="Переключить вибрацию" />
+          <span aria-hidden="true">📳</span>
+          <span class="header-island__hide-md">Вибро</span>
+        </label>
+        <button
+          type="button"
+          class="header-island__icon-btn"
+          id="open-drawer-btn"
+          aria-label="Открыть коллекцию полученных подарков"
+        >
+          <span aria-hidden="true">🎁</span>
+          <span class="header-gift-counter" id="header-gift-count">0/31</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero Section (Winter МАКС Architecture + Colossal Red МАКС Wordmark) -->
+  <section class="hero" id="top">
+    <div class="hero__bg">
+      <img
+        src="assets/images/hero-winter-maks.jpg"
+        alt="Зимний фасад Квартала МАКС в Тюменской слободе с новогодними огнями в окнах"
+      />
+    </div>
+
+    <div class="hero__top">
+      <div class="hero__wordmark-wrap">
+        <!-- Colossal Ultra-Bold Electric Red МАКС Wordmark SVG matching макс.рф -->
+        <svg class="hero__wordmark" viewBox="0 0 1200 225" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="МАКС">
+          <!-- М -->
+          <path d="M10 218V10H108L168 124L228 10H326V218H246V102L188 218H148L90 102V218H10Z" fill="#ff0b17"/>
+          <!-- А -->
+          <path d="M350 218L442 10H542L634 218H546L532 180H452L438 218H350ZM474 122H510L492 66L474 122Z" fill="#ff0b17"/>
+          <!-- К -->
+          <path d="M652 218V10H736V88L812 10H914L812 110L922 218H814L736 136V218H652Z" fill="#ff0b17"/>
+          <!-- С -->
+          <path d="M1066 222C980 222 924 176 924 114C924 52 980 6 1066 6C1136 6 1184 38 1192 88H1104C1098 72 1084 64 1064 64C1028 64 1008 82 1008 114C1008 146 1028 164 1064 164C1084 164 1098 156 1104 140H1192C1184 190 1136 222 1066 222Z" fill="#ff0b17"/>
+        </svg>
+      </div>
+      <div class="hero__subbar">
+        <span>КВАРТАЛ МАКСИМАЛИСТОВ · АДВЕНТ 1–31 ДЕКАБРЯ</span>
+        <span>ТЮМЕНСКАЯ СЛОБОДА</span>
+      </div>
+    </div>
+
+    <div class="hero__bottom">
+      <div class="hero__panel">
+        <div class="hero__lead-box">
+          <div class="hero__kicker">
+            <span class="hero__kicker-dot"></span>
+            <span>Новогодний сезон подарков</span>
+          </div>
+          <h1 class="hero__title">Выбери свой максимум — 31 подарок до Нового года</h1>
+          <div class="hero__cta-row">
+            <a href="#calendar" class="maks-btn maks-btn--pill maks-btn--red maks-btn--red-on-dark">
+              <span class="maks-btn__dot"></span>
+              <span>Открыть календарь</span>
+            </a>
+            <button type="button" class="maks-btn maks-btn--pill maks-btn--ghost-dark" id="hero-random-btn">
+              <span class="maks-btn__dot"></span>
+              <span>Случайный подарок</span>
+            </button>
+          </div>
+        </div>
+
+        <a href="#calendar" class="hero__scroll-btn" aria-label="Перейти к календарю">
+          <svg width="18" height="18" viewBox="0 0 18 18" fill="none">
+            <path d="M9 3V15M9 15L4 10M9 15L14 10" stroke="currentColor" stroke-width="1.8" />
+          </svg>
+        </a>
+
+        <div class="hero__countdown-box" aria-label="Обратный отсчёт до Нового года">
+          <div class="countdown__label">До боя курантов и финала акции</div>
+          <div class="countdown__grid">
+            <div class="countdown__unit">
+              <div class="countdown__num" id="cd-days">31</div>
+              <div class="countdown__cap">Дней</div>
+            </div>
+            <div class="countdown__unit">
+              <div class="countdown__num" id="cd-hours">15</div>
+              <div class="countdown__cap">Часов</div>
+            </div>
+            <div class="countdown__unit">
+              <div class="countdown__num" id="cd-mins">24</div>
+              <div class="countdown__cap">Минут</div>
+            </div>
+            <div class="countdown__unit">
+              <div class="countdown__num" id="cd-secs">00</div>
+              <div class="countdown__cap">Секунд</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Asymmetric Editorial Intro & Milestone Progress Strip -->
+  <section class="intro-section">
+    <div class="container">
+      <div class="editorial-grid">
+        <div class="editorial-label">Новогодний максимум</div>
+        <p class="editorial-lead">
+          Каждый день с 1 по 31 декабря в окнах Квартала МАКС открывается новый подарок:
+          <strong>скидки до 700 000 ₽</strong>, паркинг, кладовая за 1 ₽, ремонт от застройщика,
+          умный дом и комплименты от ресторанной группы «Максим».
+        </p>
+      </div>
+
+      <div class="milestone-strip">
+        <div class="milestone-strip__head">
+          <div class="milestone-strip__title">Ваш прогресс в адвент-календаре</div>
+          <div class="milestone-strip__stats">
+            <span>Открыто: <strong id="opened-count">0 из 31</strong></span>
+            <span>Забронировано: <strong id="claimed-count">0</strong></span>
+          </div>
+        </div>
+
+        <div class="progress-track" role="progressbar" aria-label="Прогресс открытых дней">
+          <div class="progress-track__fill" id="progress-fill"></div>
+        </div>
+
+        <div class="milestone-nodes">
+          <div class="milestone-node" data-milestone="5">
+            <div class="milestone-node__count">05</div>
+            <div class="milestone-node__text">
+              <span>5 открытых окон</span>
+              Статус «Сосед МАКС» и приоритетная бронь
+            </div>
+          </div>
+          <div class="milestone-node" data-milestone="15">
+            <div class="milestone-node__count">15</div>
+            <div class="milestone-node__text">
+              <span>15 открытых окон</span>
+              Секретный абонемент на кофе в лобби
+            </div>
+          </div>
+          <div class="milestone-node" data-milestone="31">
+            <div class="milestone-node__count">31</div>
+            <div class="milestone-node__text">
+              <span>Все 31 день</span>
+              Билет на розыгрыш 1 000 000 ₽ на квартиру
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Main 31-Day Advent Calendar Section (Filters + 3D Architectural Grid) -->
+  <section class="calendar-section" id="calendar">
+    <div class="container">
+      <div class="calendar-header">
+        <h2 class="calendar-header__title">Скретч-шкатулка МАКС</h2>
+        <span class="calendar-header__meta">Декабрь · 31 скретч-ячейка</span>
+      </div>
+
+      <!-- Filter Bar matching макс.рф /properties/flats -->
+      <div class="filter-controls">
+        <div>
+          <span class="control-group__label">Режим открытия ячеек</span>
+          <div class="segmented-tabs" id="mode-tabs" role="tablist">
+            <button type="button" class="segmented-tab is-active" data-mode="demo">
+              Демо-доступ: все 31
+            </button>
+            <button type="button" class="segmented-tab" data-mode="calendar">
+              По календарю
+            </button>
+          </div>
+        </div>
+
+        <div class="date-simulator">
+          <label class="control-group__label" for="day-slider">
+            Текущая дата декабря (симулятор)
+          </label>
+          <div class="date-simulator__box">
+            <span>1 дек</span>
+            <span class="date-simulator__value" id="day-slider-label">15 декабря</span>
+            <span>31 дек</span>
+          </div>
+          <input
+            type="range"
+            id="day-slider"
+            class="date-simulator__range"
+            min="1"
+            max="31"
+            value="15"
+            aria-label="Симуляция дня декабря"
+          />
+        </div>
+
+        <div class="filter-actions">
+          <button type="button" class="maks-btn maks-btn--white" id="reset-progress-btn">
+            Сбросить
+          </button>
+          <button type="button" class="maks-btn maks-btn--bordo" id="filter-random-btn">
+            <span class="maks-btn__dot"></span>
+            <span>Открыть сюрприз</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- V3 CRIMSON VELVET & CHAMPAGNE GOLD POSTAGE-STAMP ADVENT BOARD -->
+      <div class="stamp-box-shell" id="advent-box-shell">
+        <div class="stamp-box-head">
+          <div class="stamp-box-head__title">
+            <span class="stamp-box-head__seal">2026</span>
+            <div>
+              <strong>Новогодний скретч-адвент МАКС</strong>
+              <span>Стирайте красные и золотые марки монеткой — под каждой спрятан подарок</span>
+            </div>
+          </div>
+          <div class="grid-status-bar" style="color: rgba(248, 232, 200, 0.78); border-bottom: none; padding: 0; margin: 0; gap: 16px;">
+            <span id="mode-hint-label">Демо-режим: доступны все 31 день</span>
+            <span>Показано: <strong id="grid-count-label" style="color:#fff6e6">31 ячейка</strong></span>
+          </div>
+        </div>
+
+        <!-- Promo Filter Chips -->
+        <div class="chips-row" id="category-chips">
+          <button type="button" class="maks-chip is-selected" data-filter="all">
+            ● Все 31 ячейка
+          </button>
+          <button type="button" class="maks-chip" data-filter="grand">
+            ✦ Главные призы
+          </button>
+          <button type="button" class="maks-chip" data-filter="discount">
+            ● Выгода на квартиру
+          </button>
+          <button type="button" class="maks-chip" data-filter="renovation">
+            ✦ Ремонт и дизайн
+          </button>
+          <button type="button" class="maks-chip" data-filter="gift">
+            🎁 Подарки и техника
+          </button>
+          <button type="button" class="maks-chip" data-filter="hospitality">
+            ☕ Сервис и «Максим»
+          </button>
+          <button type="button" class="maks-chip" data-filter="opened">
+            ✓ Открытые
+          </button>
+        </div>
+
+        <!-- 31 Exact 7×8 Crimson & Champagne-Gold Stamp/Notched Scratch Cards -->
+        <div class="advent-grid advent-grid--stamp" id="advent-grid"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Iconic Brand Mascot Cat Section + Underline Consultation Form -->
+  <section class="promo-cat-section" id="vip-form">
+    <div class="container">
+      <div class="promo-cat-grid">
+        <div class="promo-cat-visual" id="mascot-cat-card" role="button" tabindex="0" aria-label="Нажать на кота МАКС для праздничного салюта">
+          <img
+            src="assets/images/mascot-cat-santa.jpg"
+            alt="Рыжий кот в белой строительной каске и новогоднем колпаке на красном фоне"
+          />
+          <div class="promo-cat-visual__overlay">
+            <div class="promo-cat-visual__kicker">Новогодний максимум · Квартал МАКС</div>
+            <div class="promo-cat-visual__headline">Ремонт, паркинг и скидки под ёлку!</div>
+          </div>
+          <div class="promo-cat-visual__hint">✦ Кликните на кота для спецэффекта</div>
+        </div>
+
+        <div class="promo-cat-form-col">
+          <div class="editorial-label" style="margin-bottom: 14px;">Персональный подбор</div>
+          <h2>Закрепите призы декабря за квартирой мечты</h2>
+          <p>
+            Оставьте контакты — персональный менеджер соберёт для вас индивидуальную подборку
+            планировок в Квартале МАКС и суммирует максимальную новогоднюю выгоду.
+          </p>
+
+          <form class="maks-form" id="vip-booking-form">
+            <div class="maks-field">
+              <label for="vip-name">Как к вам обращаться</label>
+              <input type="text" id="vip-name" name="name" placeholder="Александр" required />
+            </div>
+            <div class="maks-field">
+              <label for="vip-phone">Номер телефона</label>
+              <input type="tel" id="vip-phone" name="phone" placeholder="+7 (999) 000-00-00" required />
+            </div>
+            <label class="maks-checkbox">
+              <input type="checkbox" checked required />
+              <span>Соглашаюсь с политикой конфиденциальности и правилами новогодней акции ООО «СЗ «Творчество в Слободе»</span>
+            </label>
+            <div>
+              <button type="submit" class="maks-btn maks-btn--pill maks-btn--lg maks-btn--red">
+                <span class="maks-btn__dot"></span>
+                <span>Зафиксировать выгоду</span>
+              </button>
+            </div>
+          </form>
+
+          <div class="form-success-banner" id="vip-booking-success">
+            <strong>Готово! Новогодний приоритет активирован.</strong><br />
+            Мы свяжемся с вами в ближайшие 15 минут в рабочее время офиса продаж, поможем выбрать
+            квартиру и применить открытые вами промокоды декабря.
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Full Deep Burgundy Footer (Exact visual twin of макс.рф) -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-contacts">
+        <div class="footer-contacts__group">
+          <a href="tel:+73452539845">+7 (3452) 53-98-45</a>
+          <span class="footer-contacts__sep">•</span>
+          <a href="mailto:mail@tvorchestvo.ru">mail@tvorchestvo.ru</a>
+          <span class="footer-contacts__sep">•</span>
+          <a href="https://макс.рф/" target="_blank" rel="noopener noreferrer">МАКС.РФ</a>
+        </div>
+        <div class="footer-contacts__group">
+          <span>Тюменская слобода, ул. Сергея Джанбровского, 21к3/1</span>
+          <span class="footer-contacts__sep">•</span>
+          <span>Пн–пт: 09:00–19:00, сб–вс: 10:00–17:00</span>
+        </div>
+      </div>
+
+      <div class="footer-accordions">
+        <div class="footer-acc is-open">
+          <button type="button" class="footer-acc__trigger">
+            <span>Как работает адвент-календарь</span>
+            <span class="footer-acc__icon">⌄</span>
+          </button>
+          <div class="footer-acc__panel">
+            С 1 по 31 декабря каждый день открывается новая ячейка с подарками, скидками на квартиры,
+            паркинги, кладовые, отделку White Box+ и комплиментами от партнёров Квартала МАКС.
+            Для удобства предварительного просмотра вы можете переключаться между режимом «По календарю»
+            и «Демо-доступ: все 31».
+          </div>
+        </div>
+        <div class="footer-acc">
+          <button type="button" class="footer-acc__trigger">
+            <span>Недвижимость в Квартале МАКС</span>
+            <span class="footer-acc__icon">⌄</span>
+          </button>
+          <div class="footer-acc__panel">
+            6 современных домов в Тюменской слободе, 374 квартиры от 25 до 86 м², закрытые зелёные дворы
+            без машин, дизайнерские лобби, паркинг, кладовые и уникальная арка от Студии Артемия Лебедева.
+          </div>
+        </div>
+        <div class="footer-acc">
+          <button type="button" class="footer-acc__trigger">
+            <span>Правила активации промокодов</span>
+            <span class="footer-acc__icon">⌄</span>
+          </button>
+          <div class="footer-acc__panel">
+            Открытые призы и промокоды сохраняются в вашем браузере в разделе «Мои призы». Чтобы
+            закрепить выгоду за конкретной квартирой, нажмите «Забронировать подарок» внутри карточки
+            или назовите промокод менеджеру в офисе продаж.
+          </div>
+        </div>
+      </div>
+
+      <div class="footer-up-wrap">
+        <a href="#top" class="footer-up-btn">Наверх ↑</a>
+      </div>
+
+      <div class="footer-legal">
+        ИНН: 7203580744 · ООО «СЗ «Творчество в Слободе»<br />
+        Предложение носит информационно-презентационный характер и не является публичной офертой.
+      </div>
+
+      <!-- Colossal Red Footer Wordmark mirroring Hero & макс.рф -->
+      <svg class="footer-wordmark" viewBox="0 0 1200 225" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <path d="M10 218V10H108L168 124L228 10H326V218H246V102L188 218H148L90 102V218H10Z" fill="#ff0b17"/>
+        <path d="M350 218L442 10H542L634 218H546L532 180H452L438 218H350ZM474 122H510L492 66L474 122Z" fill="#ff0b17"/>
+        <path d="M652 218V10H736V88L812 10H914L812 110L922 218H814L736 136V218H652Z" fill="#ff0b17"/>
+        <path d="M1066 222C980 222 924 176 924 114C924 52 980 6 1066 6C1136 6 1184 38 1192 88H1104C1098 72 1084 64 1064 64C1028 64 1008 82 1008 114C1008 146 1028 164 1064 164C1084 164 1098 156 1104 140H1192C1184 190 1136 222 1066 222Z" fill="#ff0b17"/>
+      </svg>
+
+      <div class="footer-bottom">
+        <span>Новогодний Адвент-Календарь · Дизайн-система Квартала МАКС</span>
+        <span>© 2026 МАКС</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Prize Reveal Modal -->
+  <div class="modal-backdrop" id="prize-modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="modal-prize-title">
+    <div class="prize-modal">
+      <button type="button" class="prize-modal__close" id="modal-close-btn" aria-label="Закрыть окно приза">×</button>
+
+      <div class="prize-modal__media">
+        <img id="modal-prize-img" src="assets/images/prize-apartment-discount.jpg" alt="" />
+        <div class="prize-modal__day-badge" id="modal-day-badge">01 ДЕКАБРЯ</div>
+        <div class="prize-modal__value-tag" id="modal-value-tag">Выгода 100 000 ₽</div>
+      </div>
+
+      <div class="prize-modal__content">
+        <div class="prize-modal__meta">
+          <span class="modal-rarity-chip" id="modal-rarity-chip">Подарок</span>
+          <span class="modal-rarity-chip" id="modal-cat-chip">Выгода</span>
+        </div>
+
+        <h3 class="prize-modal__title" id="modal-prize-title">Подарок дня</h3>
+        <p class="prize-modal__desc" id="modal-prize-desc"></p>
+        <p class="prize-modal__cond" id="modal-prize-cond"></p>
+
+        <div class="promo-code-box">
+          <div>
+            <div class="promo-code-box__label">Ваш персональный промокод</div>
+            <div class="promo-code-box__code" id="modal-promo-code">MAKS-DEC01</div>
+          </div>
+          <button type="button" class="maks-btn maks-btn--sm maks-btn--bordo" id="modal-copy-btn">
+            Копировать
+          </button>
+        </div>
+
+        <div class="prize-modal__divider"></div>
+
+        <form class="maks-form" id="modal-claim-form">
+          <div class="maks-field">
+            <label for="claim-name">Ваше имя</label>
+            <input type="text" id="claim-name" placeholder="Елена" required />
+          </div>
+          <div class="maks-field">
+            <label for="claim-phone">Телефон для закрепления подарка</label>
+            <input type="tel" id="claim-phone" placeholder="+7 (999) 000-00-00" required />
+          </div>
+          <div>
+            <button type="submit" class="maks-btn maks-btn--pill maks-btn--red">
+              <span class="maks-btn__dot"></span>
+              <span>Забронировать подарок</span>
+            </button>
+          </div>
+        </form>
+
+        <div class="form-success-banner" id="modal-claim-success"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Slide-over Drawer: "Мои подарки" -->
+  <div class="drawer-backdrop" id="drawer-backdrop"></div>
+  <aside class="gifts-drawer" id="gifts-drawer" aria-label="Мои открытые подарки">
+    <div class="gifts-drawer__head">
+      <h3>Мои призы декабря</h3>
+      <button type="button" class="top-ribbon__close" id="close-drawer-btn" aria-label="Закрыть панель">×</button>
+    </div>
+    <div class="gifts-drawer__body" id="drawer-gifts-list"></div>
+    <div class="gifts-drawer__foot">
+      <span id="drawer-stats" style="font-size: 12px; font-weight: 600; color: var(--color-text-secondary);">
+        Открыто 0 из 31
+      </span>
+      <a href="#vip-form" class="maks-btn maks-btn--pill maks-btn--sm maks-btn--red" onclick="document.getElementById('close-drawer-btn').click()">
+        <span class="maks-btn__dot"></span>
+        <span>Зафиксировать все</span>
+      </a>
+    </div>
+  </aside>
+
+  <!-- Toast Notification Stack -->
+  <div class="toast-stack" id="toast-stack" aria-live="polite"></div>
+
+  <script src="js/gifts.js" defer></script>
+  <script src="js/haptics.js" defer></script>
+  <script src="js/audio.js" defer></script>
+  <script src="js/effects.js" defer></script>
+  <script src="js/gyro.js" defer></script>
+  <script src="js/app.js" defer></script>
+</body>
+</html>

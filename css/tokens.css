@@ -1,0 +1,68 @@
+/* ==========================================================================
+   КВАРТАЛ МАКС · Design System Tokens (derived from https://макс.рф/)
+   ========================================================================== */
+
+:root {
+  /* Core Brand Palette */
+  --color-burgundy: #330219;
+  --color-burgundy-dark: #1f010f;
+  --color-plum-black: #0a0005;
+  --color-burgundy-hover: #471b30;
+  --color-burgundy-mid: #5c3547;
+  --color-burgundy-muted: #856775;
+  --color-burgundy-soft: #ad9aa3;
+
+  /* Primary Electric Red Accent */
+  --color-red: #ff0b17;
+  --color-red-active: #cc0923;
+  --color-red-glow: rgba(255, 11, 23, 0.4);
+  --color-red-soft: rgba(255, 11, 23, 0.1);
+
+  /* Warm Ochre / Promo Amber Accent (facade & promo tags) */
+  --color-amber: #f59a23;
+  --color-amber-dark: #d98218;
+  --color-gold: #ffd166;
+
+  /* Neutrals & Surfaces */
+  --color-white: #ffffff;
+  --color-surface: #f7f7f7;
+  --color-surface-alt: #ededed;
+  --color-border: #e2e2e2;
+  --color-border-strong: #cbcbcb;
+  --color-input-muted: #b5b5b5;
+  --color-text-disabled: #9e9e9e;
+  --color-text-gray: #888888;
+  --color-text-secondary: #717171;
+
+  /* Dark Surface Alpha Borders & Overlays */
+  --alpha-white-08: rgba(255, 255, 255, 0.08);
+  --alpha-white-16: rgba(255, 255, 255, 0.16);
+  --alpha-white-32: rgba(255, 255, 255, 0.32);
+  --alpha-white-48: rgba(255, 255, 255, 0.48);
+  --alpha-white-72: rgba(255, 255, 255, 0.72);
+  --alpha-black-50: rgba(10, 0, 5, 0.62);
+
+  /* Typography */
+  --font-primary: 'Onest', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+
+  /* Bimodal Geometry (razor-sharp 0px rectangles vs full 9999px pills) */
+  --radius-sharp: 0px;
+  --radius-pill: 9999px;
+  --radius-circle: 50%;
+
+  /* Elevation (architectural flatness with whisper-subtle hover depth) */
+  --shadow-subtle: 2px 16px 24px rgba(0, 0, 0, 0.06), 0 2px 6px rgba(0, 0, 0, 0.04), 0 0 1px rgba(0, 0, 0, 0.04);
+  --shadow-modal: 0 32px 80px rgba(10, 0, 5, 0.38), 0 0 1px rgba(255, 255, 255, 0.16);
+
+  /* Motion */
+  --ease-maks: cubic-bezier(0.4, 0, 0.2, 1);
+  --ease-door: cubic-bezier(0.22, 1, 0.36, 1);
+  --transition-fast: 0.24s var(--ease-maks);
+  --transition-wipe: 0.32s var(--ease-maks);
+
+  /* Layout */
+  --container-max: 1440px;
+  --gutter: clamp(16px, 2.2vw, 32px);
+  --topbar-height: 40px;
+  --header-height: 44px;
+}

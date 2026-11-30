@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" width="800" height="600">
+  <defs>
+    <linearGradient id="finBg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#330219"/>
+      <stop offset="55%" stop-color="#19000c"/>
+      <stop offset="100%" stop-color="#0a0005"/>
+    </linearGradient>
+    <radialGradient id="finGlow" cx="50%" cy="48%" r="48%">
+      <stop offset="0%" stop-color="#ff0b17" stop-opacity="0.72"/>
+      <stop offset="45%" stop-color="#f59a23" stop-opacity="0.28"/>
+      <stop offset="100%" stop-color="#330219" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="goldKey" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#fff0c2"/>
+      <stop offset="45%" stop-color="#f59a23"/>
+      <stop offset="100%" stop-color="#ff0b17"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="600" fill="url(#finBg)"/>
+  <circle cx="400" cy="290" r="290" fill="url(#finGlow)"/>
+  <!-- Radiant geometric sunburst beams -->
+  <g stroke="#f59a23" stroke-opacity="0.22" stroke-width="1.5">
+    <line x1="400" y1="290" x2="400" y2="20"/>
+    <line x1="400" y1="290" x2="400" y2="580"/>
+    <line x1="400" y1="290" x2="40" y2="290"/>
+    <line x1="400" y1="290" x2="760" y2="290"/>
+    <line x1="400" y1="290" x2="120" y2="70"/>
+    <line x1="400" y1="290" x2="680" y2="70"/>
+    <line x1="400" y1="290" x2="120" y2="510"/>
+    <line x1="400" y1="290" x2="680" y2="510"/>
+  </g>
+  <!-- Architectural Luxury Frame -->
+  <rect x="44" y="44" width="712" height="512" fill="none" stroke="#ffffff" stroke-opacity="0.16" stroke-width="1.5"/>
+  <path d="M44 92 V44 H92 M708 44 H756 V92 M756 508 V556 H708 M92 556 H44 V508" fill="none" stroke="#ff0b17" stroke-width="4"/>
+  <!-- Open Velvet Presentation Case -->
+  <rect x="210" y="135" width="380" height="310" fill="#1e000e" stroke="#f59a23" stroke-opacity="0.55" stroke-width="2"/>
+  <rect x="230" y="155" width="340" height="270" fill="#330219" stroke="#ff0b17" stroke-opacity="0.45" stroke-width="1.5"/>
+  <!-- Sculptural Architectural Key of МАКС -->
+  <g transform="translate(400, 290)">
+    <polygon points="0,-102 88,0 0,102 -88,0" fill="none" stroke="url(#goldKey)" stroke-width="8"/>
+    <polygon points="0,-64 55,0 0,64 -55,0" fill="#ff0b17" fill-opacity="0.18" stroke="#ffffff" stroke-opacity="0.65" stroke-width="2"/>
+    <!-- Key stem & geometric teeth -->
+    <rect x="-12" y="-36" width="24" height="72" fill="url(#goldKey)"/>
+    <rect x="12" y="4" width="24" height="10" fill="url(#goldKey)"/>
+    <rect x="12" y="20" width="16" height="10" fill="url(#goldKey)"/>
+    <circle cx="0" cy="-22" r="14" fill="#330219" stroke="#fff0c2" stroke-width="4"/>
+  </g>
+  <!-- Crisp floating confetti & sparkles -->
+  <rect x="128" y="140" width="18" height="7" transform="rotate(-32 128 140)" fill="#ff0b17"/>
+  <rect x="650" y="165" width="22" height="7" transform="rotate(28 650 165)" fill="#f59a23"/>
+  <rect x="155" y="445" width="20" height="6" transform="rotate(42 155 445)" fill="#f59a23"/>
+  <rect x="635" y="430" width="18" height="7" transform="rotate(-24 635 430)" fill="#ff0b17"/>
+  <path d="M180 245 L186 262 L203 268 L186 274 L180 291 L174 274 L157 268 L174 262 Z" fill="#fff0c2"/>
+  <path d="M625 260 L630 273 L643 278 L630 283 L625 296 L620 283 L607 278 L620 273 Z" fill="#ff0b17"/>
+  <!-- Bottom campaign stamp -->
+  <rect x="260" y="480" width="280" height="36" fill="#ff0b17"/>
+  <text x="400" y="503" text-anchor="middle" fill="#ffffff" font-family="sans-serif" font-size="14" font-weight="800" letter-spacing="3">31 ДЕКАБРЯ · МАКСИМУМ</text>
+</svg>

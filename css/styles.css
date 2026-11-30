@@ -1,0 +1,3327 @@
+/* ==========================================================================
+   КВАРТАЛ МАКС · Новогодний Адвент-Календарь
+   Stylesheet faithfully implementing https://макс.рф/ design system
+   ========================================================================== */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  font-size: 16px;
+  scroll-behavior: smooth;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  font-family: var(--font-primary);
+  color: var(--color-plum-black);
+  background-color: var(--color-white);
+  line-height: 1.45;
+  overflow-x: hidden;
+}
+
+img,
+svg {
+  display: block;
+  max-width: 100%;
+}
+
+button,
+input {
+  font-family: inherit;
+  color: inherit;
+}
+
+button {
+  cursor: pointer;
+  border: none;
+  background: none;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+/* ==========================================================================
+   Canvases for Special Effects (Snowfall + Confetti/Fireworks)
+   ========================================================================== */
+
+#snow-canvas {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 60;
+  transition: opacity 0.4s var(--ease-maks);
+}
+
+#snow-canvas.is-hidden {
+  opacity: 0;
+}
+
+#fx-canvas {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 178;
+}
+
+/* ==========================================================================
+   Layout Container
+   ========================================================================== */
+
+.container {
+  width: 100%;
+  max-width: var(--container-max);
+  margin: 0 auto;
+  padding-inline: var(--gutter);
+}
+
+/* ==========================================================================
+   Signature МАКС Buttons (_VButton with bottom-up wipe & prefix dot)
+   ========================================================================== */
+
+.maks-btn {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  height: 40px;
+  padding: 0 20px;
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: -0.01em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  overflow: hidden;
+  border-radius: var(--radius-sharp);
+  transition: color var(--transition-wipe), border-color var(--transition-fast), transform 0.18s var(--ease-maks);
+  user-select: none;
+  isolation: isolate;
+}
+
+.maks-btn::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  transform: translateY(calc(100% + 2px));
+  transition: transform var(--transition-wipe);
+  z-index: -1;
+}
+
+.maks-btn:hover::before {
+  transform: translateY(0);
+}
+
+.maks-btn:active {
+  transform: scale(0.985);
+}
+
+.maks-btn--pill {
+  border-radius: var(--radius-pill);
+}
+
+.maks-btn--sm {
+  height: 32px;
+  padding: 0 14px;
+  font-size: 11px;
+}
+
+.maks-btn--lg {
+  height: 48px;
+  padding: 0 28px;
+  font-size: 13px;
+}
+
+.maks-btn__dot {
+  width: 8px;
+  height: 8px;
+  border-radius: var(--radius-circle);
+  background-color: currentColor;
+  flex-shrink: 0;
+  transition: transform var(--transition-fast);
+}
+
+.maks-btn:hover .maks-btn__dot {
+  transform: scale(1.2);
+}
+
+/* Red Primary Pill */
+.maks-btn--red {
+  background-color: var(--color-red);
+  color: var(--color-white);
+}
+
+.maks-btn--red::before {
+  background-color: var(--color-burgundy);
+}
+
+.maks-btn--red-on-dark::before {
+  background-color: var(--color-white);
+}
+
+.maks-btn--red-on-dark:hover {
+  color: var(--color-plum-black);
+}
+
+/* Deep Burgundy Primary */
+.maks-btn--bordo {
+  background-color: var(--color-burgundy);
+  color: var(--color-white);
+}
+
+.maks-btn--bordo::before {
+  background-color: var(--color-red);
+}
+
+/* White Bordered */
+.maks-btn--white {
+  background-color: var(--color-white);
+  color: var(--color-plum-black);
+  border: 1px solid var(--color-border);
+}
+
+.maks-btn--white::before {
+  background-color: var(--color-burgundy);
+}
+
+.maks-btn--white:hover {
+  color: var(--color-white);
+  border-color: var(--color-burgundy);
+}
+
+/* Opacity Border on Dark */
+.maks-btn--ghost-dark {
+  background-color: transparent;
+  color: var(--color-white);
+  border: 1px solid var(--alpha-white-32);
+}
+
+.maks-btn--ghost-dark::before {
+  background-color: var(--color-white);
+}
+
+.maks-btn--ghost-dark:hover {
+  color: var(--color-plum-black);
+  border-color: var(--color-white);
+}
+
+/* ==========================================================================
+   Top Promo Ribbon (#330219, exact макс.рф top bar)
+   ========================================================================== */
+
+.top-ribbon {
+  position: sticky;
+  top: 0;
+  z-index: 120;
+  height: var(--topbar-height);
+  background-color: var(--color-burgundy);
+  color: var(--color-white);
+  border-bottom: 1px solid var(--alpha-white-08);
+  transition: height 0.25s var(--ease-maks), opacity 0.25s var(--ease-maks);
+}
+
+.top-ribbon.is-dismissed {
+  height: 0;
+  opacity: 0;
+  overflow: hidden;
+  border-bottom: none;
+}
+
+.top-ribbon__inner {
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding-inline: var(--gutter);
+}
+
+.top-ribbon__dots {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.top-ribbon__dots span {
+  width: 5px;
+  height: 5px;
+  border-radius: var(--radius-circle);
+  background-color: var(--alpha-white-32);
+}
+
+.top-ribbon__dots span:first-child {
+  background-color: var(--color-white);
+}
+
+.top-ribbon__center {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.top-ribbon__chevron {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--color-red);
+}
+
+.top-ribbon__actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.top-ribbon__close {
+  width: 28px;
+  height: 28px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--alpha-white-72);
+  font-size: 16px;
+  transition: color var(--transition-fast);
+}
+
+.top-ribbon__close:hover {
+  color: var(--color-white);
+}
+
+/* ==========================================================================
+   Split Two-Island Floating Header (exact макс.рф #330219 0px islands)
+   ========================================================================== */
+
+.site-header {
+  position: fixed;
+  top: var(--topbar-height);
+  left: 0;
+  right: 0;
+  z-index: 110;
+  pointer-events: none;
+  transition: top 0.25s var(--ease-maks);
+}
+
+body.ribbon-dismissed .site-header {
+  top: 0;
+}
+
+.site-header__inner {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.header-island {
+  pointer-events: auto;
+  display: inline-flex;
+  align-items: stretch;
+  height: var(--header-height);
+  background-color: var(--color-burgundy);
+  color: var(--color-white);
+  border-radius: var(--radius-sharp);
+  border-bottom: 1px solid var(--alpha-white-08);
+}
+
+.header-island__cell {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 0 18px;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  border-right: 1px solid var(--alpha-white-16);
+  transition: background-color var(--transition-fast), color var(--transition-fast);
+}
+
+.header-island__cell:last-child {
+  border-right: none;
+}
+
+.header-island__cell:hover {
+  background-color: var(--color-burgundy-hover);
+}
+
+.header-island__brand {
+  font-size: 17px;
+  font-weight: 900;
+  letter-spacing: -0.04em;
+  padding: 0 20px;
+}
+
+.header-island__icon-btn {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  min-width: 44px;
+  padding: 0 14px;
+  color: var(--color-white);
+  font-size: 12px;
+  font-weight: 600;
+  text-transform: uppercase;
+  border-right: 1px solid var(--alpha-white-16);
+  transition: background-color var(--transition-fast), color var(--transition-fast);
+}
+
+.header-island__icon-btn:last-child {
+  border-right: none;
+}
+
+.header-island__icon-btn:hover {
+  background-color: var(--color-burgundy-hover);
+}
+
+.header-island__icon-btn.is-active {
+  color: var(--color-white);
+}
+
+.header-island__icon-btn.is-muted {
+  color: var(--alpha-white-48);
+}
+
+.header-gift-counter {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 22px;
+  height: 20px;
+  padding: 0 6px;
+  border-radius: var(--radius-pill);
+  background-color: var(--color-red);
+  color: var(--color-white);
+  font-size: 11px;
+  font-weight: 700;
+  line-height: 1;
+}
+
+.header-gift-counter.is-bump {
+  animation: badgeBump 0.45s var(--ease-door);
+}
+
+@keyframes badgeBump {
+  0% { transform: scale(1); }
+  40% { transform: scale(1.45); }
+  100% { transform: scale(1); }
+}
+
+/* ==========================================================================
+   Hero Section (Full-bleed winter МАКС architecture + Colossal Red Wordmark)
+   ========================================================================== */
+
+.hero {
+  position: relative;
+  min-height: calc(100vh - var(--topbar-height));
+  min-height: calc(100svh - var(--topbar-height));
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding-top: calc(var(--header-height) + 18px);
+  padding-bottom: 24px;
+  background-color: #9dc8ec;
+  overflow: hidden;
+}
+
+.hero__bg {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+}
+
+.hero__bg img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 42%;
+  transform: scale(1.01);
+}
+
+.hero__bg::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    180deg,
+    rgba(130, 188, 232, 0.16) 0%,
+    rgba(130, 188, 232, 0) 36%,
+    rgba(10, 0, 5, 0.08) 65%,
+    rgba(51, 2, 25, 0.82) 100%
+  );
+}
+
+.hero__top {
+  position: relative;
+  z-index: 2;
+  padding-inline: var(--gutter);
+}
+
+.hero__wordmark-wrap {
+  width: 100%;
+  max-width: 1440px;
+  margin: 0 auto;
+}
+
+.hero__wordmark {
+  width: 100%;
+  height: auto;
+  display: block;
+  filter: drop-shadow(0 10px 28px rgba(255, 11, 23, 0.16));
+}
+
+.hero__subbar {
+  max-width: 1440px;
+  margin: 10px auto 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  color: var(--color-white);
+  font-size: clamp(11px, 1vw, 14px);
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  text-shadow: 0 2px 10px rgba(10, 0, 5, 0.25);
+}
+
+.hero__bottom {
+  position: relative;
+  z-index: 2;
+  padding-inline: var(--gutter);
+  margin-top: auto;
+}
+
+.hero__panel {
+  max-width: 1440px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: end;
+  gap: 20px;
+}
+
+.hero__lead-box {
+  background-color: var(--color-burgundy);
+  color: var(--color-white);
+  padding: 22px 24px;
+  border: 1px solid var(--alpha-white-16);
+  max-width: 470px;
+}
+
+.hero__kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--color-amber);
+  margin-bottom: 10px;
+}
+
+.hero__kicker-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: var(--radius-circle);
+  background-color: var(--color-red);
+  box-shadow: 0 0 0 4px rgba(255, 11, 23, 0.28);
+  animation: pulseDot 1.8s infinite;
+}
+
+@keyframes pulseDot {
+  0%, 100% { box-shadow: 0 0 0 3px rgba(255, 11, 23, 0.35); }
+  50% { box-shadow: 0 0 0 8px rgba(255, 11, 23, 0); }
+}
+
+.hero__title {
+  font-size: clamp(24px, 2.4vw, 34px);
+  font-weight: 500;
+  line-height: 1.04;
+  letter-spacing: -0.03em;
+  margin-bottom: 16px;
+}
+
+.hero__cta-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}
+
+.hero__scroll-btn {
+  width: 46px;
+  height: 46px;
+  background-color: var(--color-white);
+  color: var(--color-plum-black);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: var(--radius-sharp);
+  transition: background-color var(--transition-fast), color var(--transition-fast), transform var(--transition-fast);
+  justify-self: center;
+}
+
+.hero__scroll-btn:hover {
+  background-color: var(--color-red);
+  color: var(--color-white);
+  transform: translateY(3px);
+}
+
+.hero__countdown-box {
+  justify-self: end;
+  background-color: var(--color-burgundy);
+  color: var(--color-white);
+  padding: 18px 22px;
+  border: 1px solid var(--alpha-white-16);
+  min-width: 310px;
+}
+
+.countdown__label {
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  color: var(--alpha-white-72);
+  margin-bottom: 10px;
+}
+
+.countdown__grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 8px;
+}
+
+.countdown__unit {
+  background-color: var(--alpha-white-08);
+  padding: 10px 8px;
+  text-align: center;
+  border: 1px solid var(--alpha-white-08);
+}
+
+.countdown__num {
+  font-size: 24px;
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: -0.03em;
+  font-variant-numeric: tabular-nums;
+}
+
+.countdown__cap {
+  margin-top: 4px;
+  font-size: 10px;
+  font-weight: 600;
+  text-transform: uppercase;
+  color: var(--alpha-white-72);
+}
+
+/* ==========================================================================
+   Editorial Intro + Milestone Progress Bar (Asymmetric 2-Col макс.рф grid)
+   ========================================================================== */
+
+.intro-section {
+  padding: clamp(56px, 6vw, 88px) 0 40px;
+  background-color: var(--color-white);
+  border-bottom: 1px solid var(--color-border);
+}
+
+.editorial-grid {
+  display: grid;
+  grid-template-columns: minmax(180px, 280px) 1fr;
+  gap: 24px 48px;
+  align-items: start;
+}
+
+.editorial-label {
+  font-size: 12px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+  color: var(--color-text-secondary);
+  padding-top: 8px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.editorial-label::before {
+  content: '';
+  width: 8px;
+  height: 8px;
+  border-radius: var(--radius-circle);
+  background-color: var(--color-red);
+}
+
+.editorial-lead {
+  font-size: clamp(24px, 3vw, 40px);
+  font-weight: 500;
+  line-height: 1.08;
+  letter-spacing: -0.035em;
+  color: var(--color-plum-black);
+  max-width: 940px;
+}
+
+.editorial-lead strong {
+  color: var(--color-red);
+  font-weight: 600;
+}
+
+/* Progress & Milestones Strip */
+.milestone-strip {
+  margin-top: 40px;
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border);
+  padding: 24px 28px;
+}
+
+.milestone-strip__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.milestone-strip__title {
+  font-size: 16px;
+  font-weight: 600;
+  letter-spacing: -0.015em;
+}
+
+.milestone-strip__stats {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  font-size: 13px;
+  color: var(--color-text-secondary);
+}
+
+.milestone-strip__stats strong {
+  color: var(--color-burgundy);
+  font-weight: 700;
+}
+
+.progress-track {
+  position: relative;
+  height: 8px;
+  background-color: var(--color-border);
+  overflow: hidden;
+  margin-bottom: 18px;
+}
+
+.progress-track__fill {
+  height: 100%;
+  width: 0%;
+  background: linear-gradient(90deg, var(--color-burgundy) 0%, var(--color-red) 75%, var(--color-amber) 100%);
+  transition: width 0.55s var(--ease-door);
+}
+
+.milestone-nodes {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+}
+
+.milestone-node {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 14px;
+  background-color: var(--color-white);
+  border: 1px solid var(--color-border);
+  transition: border-color var(--transition-fast), background-color var(--transition-fast);
+}
+
+.milestone-node.is-unlocked {
+  border-color: var(--color-burgundy);
+  background-color: var(--color-burgundy);
+  color: var(--color-white);
+}
+
+.milestone-node__count {
+  width: 36px;
+  height: 36px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background-color: var(--color-surface);
+  color: var(--color-burgundy);
+  font-size: 13px;
+  font-weight: 700;
+  flex-shrink: 0;
+}
+
+.milestone-node.is-unlocked .milestone-node__count {
+  background-color: var(--color-red);
+  color: var(--color-white);
+}
+
+.milestone-node__text {
+  font-size: 13px;
+  line-height: 1.25;
+}
+
+.milestone-node__text span {
+  display: block;
+  font-size: 11px;
+  text-transform: uppercase;
+  font-weight: 600;
+  opacity: 0.65;
+  margin-bottom: 2px;
+}
+
+/* ==========================================================================
+   Calendar Control & Filter Bar (Inspired directly by /properties/flats)
+   ========================================================================== */
+
+.calendar-section {
+  padding: 48px 0 80px;
+  background-color: var(--color-white);
+  scroll-margin-top: 96px;
+}
+
+.calendar-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 28px;
+}
+
+.calendar-header__title {
+  font-size: clamp(34px, 4.4vw, 64px);
+  font-weight: 500;
+  line-height: 0.94;
+  letter-spacing: -0.04em;
+  color: var(--color-plum-black);
+}
+
+.calendar-header__meta {
+  font-size: clamp(20px, 2.2vw, 32px);
+  font-weight: 500;
+  letter-spacing: -0.03em;
+  color: var(--color-input-muted);
+  border-bottom: 2px solid var(--color-border);
+  padding-bottom: 2px;
+}
+
+/* Top Filter Row (Segmented Mode Tabs + Date Simulator Slider) */
+.filter-controls {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  gap: 16px 24px;
+  align-items: end;
+  margin-bottom: 20px;
+}
+
+.control-group__label {
+  display: block;
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--color-text-secondary);
+  margin-bottom: 8px;
+}
+
+.segmented-tabs {
+  display: inline-flex;
+  border: 1px solid var(--color-border);
+  background-color: var(--color-surface);
+}
+
+.segmented-tab {
+  height: 44px;
+  padding: 0 18px;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--color-plum-black);
+  border-right: 1px solid var(--color-border);
+  transition: background-color var(--transition-fast), color var(--transition-fast);
+  white-space: nowrap;
+}
+
+.segmented-tab:last-child {
+  border-right: none;
+}
+
+.segmented-tab:hover {
+  background-color: var(--color-surface-alt);
+}
+
+.segmented-tab.is-active {
+  background-color: var(--color-burgundy);
+  color: var(--color-white);
+  font-weight: 600;
+}
+
+/* Signature макс.рф Range Slider Box */
+.date-simulator {
+  min-width: 240px;
+  max-width: 420px;
+  padding-bottom: 6px;
+}
+
+.date-simulator__box {
+  position: relative;
+  height: 44px;
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-bottom: none;
+  padding: 0 16px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.date-simulator__value {
+  color: var(--color-burgundy);
+  font-weight: 700;
+}
+
+.date-simulator__range {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 14px;
+  background: linear-gradient(
+    to bottom,
+    transparent 0,
+    transparent 6px,
+    var(--color-burgundy) 6px,
+    var(--color-burgundy) 8px,
+    transparent 8px
+  );
+  outline: none;
+  margin-top: -7px;
+  position: relative;
+  z-index: 2;
+  display: block;
+  cursor: pointer;
+}
+
+.date-simulator__range::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 14px;
+  height: 14px;
+  border-radius: var(--radius-circle);
+  background-color: var(--color-burgundy);
+  border: 2px solid var(--color-white);
+  box-shadow: 0 0 0 1px var(--color-burgundy);
+  cursor: pointer;
+  transition: transform 0.15s ease, background-color 0.15s ease;
+}
+
+.date-simulator__range::-webkit-slider-thumb:hover {
+  transform: scale(1.25);
+  background-color: var(--color-red);
+}
+
+.date-simulator__range::-moz-range-thumb {
+  width: 14px;
+  height: 14px;
+  border-radius: var(--radius-circle);
+  background-color: var(--color-burgundy);
+  border: 2px solid var(--color-white);
+  box-shadow: 0 0 0 1px var(--color-burgundy);
+  cursor: pointer;
+}
+
+.filter-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+/* Colorful Category Pill Chips (Exact visual DNA of макс.рф promo chips!) */
+.chips-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 24px;
+}
+
+.maks-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  height: 34px;
+  padding: 0 16px;
+  border-radius: var(--radius-pill);
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  border: 1px solid var(--color-border);
+  background-color: var(--color-white);
+  color: var(--color-plum-black);
+  transition: transform 0.18s var(--ease-maks), box-shadow 0.2s var(--ease-maks), opacity 0.2s ease, border-color 0.2s ease;
+}
+
+.maks-chip:hover {
+  transform: translateY(-1px);
+  border-color: var(--color-burgundy);
+}
+
+.maks-chip--black {
+  background-color: var(--color-plum-black);
+  border-color: var(--color-plum-black);
+  color: var(--color-white);
+}
+
+.maks-chip--amber {
+  background-color: var(--color-amber);
+  border-color: var(--color-amber);
+  color: var(--color-white);
+}
+
+.maks-chip--red {
+  background-color: var(--color-red);
+  border-color: var(--color-red);
+  color: var(--color-white);
+}
+
+.maks-chip--bordo {
+  background-color: var(--color-burgundy);
+  border-color: var(--color-burgundy);
+  color: var(--color-white);
+}
+
+.maks-chip.is-dimmed {
+  opacity: 0.45;
+}
+
+.maks-chip.is-selected {
+  opacity: 1;
+  box-shadow: 0 0 0 2px var(--color-white), 0 0 0 4px var(--color-burgundy);
+}
+
+.grid-status-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding-bottom: 14px;
+  margin-bottom: 18px;
+  border-bottom: 1px solid var(--color-border);
+  font-size: 12px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+  color: var(--color-text-secondary);
+}
+
+.grid-status-bar strong {
+  color: var(--color-plum-black);
+}
+
+/* ==========================================================================
+   31-Day Interactive 3D Architectural Advent Grid
+   ========================================================================== */
+
+.advent-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 16px;
+}
+
+/* Each Cell is a 3D Architectural Window Cavity + Hinged Door */
+.advent-cell {
+  position: relative;
+  min-height: 280px;
+  perspective: 1200px;
+  border-radius: var(--radius-sharp);
+  user-select: none;
+}
+
+.advent-cell--finale {
+  grid-column: span 2;
+  min-height: 280px;
+}
+
+.advent-cell.is-hidden-by-filter {
+  display: none;
+}
+
+.advent-cell__stage {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  min-height: inherit;
+  transform-style: preserve-3d;
+  transition: transform 0.25s ease-out;
+}
+
+/* Cavity Inside (Revealed Prize Behind the Swinging Door) */
+.advent-cell__inside {
+  position: absolute;
+  inset: 0;
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 18px;
+  overflow: hidden;
+  transition: border-color var(--transition-fast), box-shadow var(--transition-fast);
+}
+
+.advent-cell.is-opened .advent-cell__inside {
+  border-color: var(--color-burgundy);
+}
+
+.advent-cell--finale.is-opened .advent-cell__inside {
+  background-color: var(--color-burgundy);
+  color: var(--color-white);
+  border-color: var(--color-red);
+}
+
+.advent-cell__inside-glow {
+  position: absolute;
+  inset: -20%;
+  background: radial-gradient(circle at 50% 40%, rgba(255, 11, 23, 0.24), rgba(245, 154, 35, 0.14) 40%, transparent 70%);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.6s ease;
+}
+
+.advent-cell.is-opened .advent-cell__inside-glow {
+  opacity: 1;
+}
+
+.advent-cell__inside-top {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.inside-day-tag {
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  padding: 4px 8px;
+  background-color: var(--color-burgundy);
+  color: var(--color-white);
+}
+
+.advent-cell--finale .inside-day-tag {
+  background-color: var(--color-red);
+}
+
+.inside-claimed-tag {
+  font-size: 10px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  color: var(--color-red);
+}
+
+.advent-cell--finale .inside-claimed-tag {
+  color: var(--color-gold);
+}
+
+.advent-cell__inside-thumb {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  height: 116px;
+  margin: 12px 0;
+  overflow: hidden;
+  background-color: var(--color-white);
+  border: 1px solid var(--color-border);
+}
+
+.advent-cell--finale .advent-cell__inside-thumb {
+  height: 126px;
+  border-color: var(--alpha-white-16);
+}
+
+.advent-cell__inside-thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.5s var(--ease-door);
+}
+
+.advent-cell.is-opened:hover .advent-cell__inside-thumb img {
+  transform: scale(1.06);
+}
+
+.advent-cell__inside-body {
+  position: relative;
+  z-index: 2;
+}
+
+.inside-prize-badge {
+  display: inline-block;
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  padding: 3px 9px;
+  border-radius: var(--radius-pill);
+  background-color: var(--color-red);
+  color: var(--color-white);
+  margin-bottom: 6px;
+}
+
+.inside-prize-title {
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+  margin-bottom: 10px;
+}
+
+.inside-prize-action {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+  color: var(--color-burgundy);
+}
+
+.advent-cell--finale .inside-prize-action {
+  color: var(--color-gold);
+}
+
+/* Hinged 3D Door Front Panel */
+.advent-door {
+  position: absolute;
+  inset: 0;
+  z-index: 5;
+  transform-origin: left center;
+  transform-style: preserve-3d;
+  opacity: 1;
+  visibility: visible;
+  transition:
+    transform 0.72s var(--ease-door),
+    opacity 0.36s ease 0.32s,
+    visibility 0s linear 0s,
+    box-shadow 0.35s var(--ease-maks);
+  cursor: pointer;
+  border: none;
+  padding: 0;
+  text-align: left;
+  width: 100%;
+  height: 100%;
+}
+
+.advent-cell.is-opened .advent-door {
+  transform: rotateY(-108deg);
+  opacity: 0;
+  visibility: hidden;
+  transition:
+    transform 0.72s var(--ease-door),
+    opacity 0.36s ease 0.32s,
+    visibility 0s linear 0.68s;
+  pointer-events: none;
+}
+
+.advent-door__front,
+.advent-door__back {
+  position: absolute;
+  inset: 0;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+.advent-door__back {
+  transform: rotateY(180deg);
+  background: linear-gradient(135deg, #250112 0%, #3d0720 60%, #1c000d 100%);
+  border: 1px solid var(--alpha-white-16);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--alpha-white-32);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.advent-door__front {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 26px 26px 24px;
+  overflow: hidden;
+  background-size: cover;
+  background-position: center;
+  border: 1px solid transparent;
+  transition: border-color 0.25s ease;
+}
+
+/* Four Bespoke Generated Door Themes + Finale Special */
+.advent-door--burgundy .advent-door__front {
+  background-color: var(--color-burgundy);
+  background-image: url('../assets/images/cell-texture-burgundy.jpg');
+  color: var(--color-white);
+  border-color: var(--alpha-white-16);
+}
+
+.advent-door--red .advent-door__front {
+  background-color: var(--color-red);
+  background-image: url('../assets/images/cell-texture-red.jpg');
+  color: var(--color-white);
+  border-color: rgba(255, 255, 255, 0.22);
+}
+
+.advent-door--ochre .advent-door__front {
+  background-color: #df8e22;
+  background-image: url('../assets/images/cell-texture-ochre.jpg');
+  color: var(--color-burgundy);
+  border-color: rgba(51, 2, 25, 0.16);
+}
+
+.advent-door--frost .advent-door__front {
+  background-color: var(--color-surface);
+  background-image: url('../assets/images/cell-texture-frost.jpg');
+  color: var(--color-burgundy);
+  border-color: var(--color-border);
+}
+
+.advent-door--finale .advent-door__front {
+  background-color: var(--color-burgundy);
+  background-image:
+    linear-gradient(125deg, rgba(51, 2, 25, 0.78) 0%, rgba(255, 11, 23, 0.56) 55%, rgba(245, 154, 35, 0.45) 100%),
+    url('../assets/images/cell-texture-burgundy.jpg');
+  color: var(--color-white);
+  border: 2px solid var(--color-red);
+}
+
+/* Specular Light Sweep Special Effect on Hover */
+.advent-door__sheen {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    115deg,
+    transparent 20%,
+    rgba(255, 255, 255, 0.28) 48%,
+    rgba(255, 255, 255, 0.06) 56%,
+    transparent 75%
+  );
+  transform: translateX(-130%);
+  transition: transform 0.75s var(--ease-door);
+  pointer-events: none;
+}
+
+.advent-cell:not(.is-locked):not(.is-opened):hover .advent-door__sheen {
+  transform: translateX(130%);
+}
+
+/* Crisp Architectural Corner Brackets Lighting Up on Hover */
+.advent-door__corners {
+  position: absolute;
+  inset: 8px;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.25s ease;
+}
+
+.advent-door__corners::before,
+.advent-door__corners::after {
+  content: '';
+  position: absolute;
+  width: 14px;
+  height: 14px;
+  border-color: var(--color-red);
+  border-style: solid;
+}
+
+.advent-door--red .advent-door__corners::before,
+.advent-door--red .advent-door__corners::after {
+  border-color: var(--color-white);
+}
+
+.advent-door__corners::before {
+  top: 0;
+  left: 0;
+  border-width: 2px 0 0 2px;
+}
+
+.advent-door__corners::after {
+  bottom: 0;
+  right: 0;
+  border-width: 0 2px 2px 0;
+}
+
+.advent-cell:not(.is-locked):not(.is-opened):hover .advent-door__corners {
+  opacity: 1;
+}
+
+.advent-door__top {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.door-date-meta {
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  opacity: 0.8;
+}
+
+.door-rarity-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 10px;
+  border-radius: var(--radius-pill);
+  font-size: 10px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+  background-color: rgba(10, 0, 5, 0.24);
+  backdrop-filter: blur(4px);
+}
+
+.advent-door--frost .door-rarity-pill,
+.advent-door--ochre .door-rarity-pill {
+  background-color: rgba(255, 255, 255, 0.78);
+  color: var(--color-burgundy);
+}
+
+.advent-door--ochre .door-date-meta,
+.advent-door--ochre .door-cta-hint {
+  background-color: rgba(255, 244, 224, 0.72);
+  padding: 3px 8px;
+}
+
+.advent-door--finale .door-rarity-pill {
+  background-color: var(--color-red);
+  color: var(--color-white);
+}
+
+/* Giant Architectural Day Number */
+.advent-door__center {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  margin: auto 0;
+}
+
+.door-number {
+  font-size: clamp(60px, 5.2vw, 76px);
+  font-weight: 600;
+  line-height: 0.88;
+  letter-spacing: -0.055em;
+  font-variant-numeric: tabular-nums;
+}
+
+.advent-cell--finale .door-number {
+  font-size: clamp(72px, 6.4vw, 94px);
+  text-shadow: 0 8px 30px rgba(255, 11, 23, 0.45);
+}
+
+.door-motif-icon {
+  width: 34px;
+  height: 34px;
+  opacity: 0.55;
+  flex-shrink: 0;
+  transition: transform 0.35s var(--ease-door), opacity 0.25s ease;
+}
+
+.advent-cell:not(.is-locked):hover .door-motif-icon {
+  transform: scale(1.15) rotate(8deg);
+  opacity: 0.95;
+}
+
+.advent-door__bottom {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.door-cta-hint {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+}
+
+.door-cta-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: var(--radius-circle);
+  background-color: currentColor;
+}
+
+.door-handle {
+  width: 26px;
+  height: 26px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid currentColor;
+  opacity: 0.65;
+  font-size: 12px;
+  transition: transform 0.25s var(--ease-door), opacity 0.25s ease;
+}
+
+.advent-cell:not(.is-locked):hover .door-handle {
+  transform: translateX(3px);
+  opacity: 1;
+}
+
+/* Highlight for Current Active Day ("СЕГОДНЯ") */
+.advent-cell.is-today:not(.is-opened) .advent-door__front {
+  box-shadow: inset 0 0 0 2px var(--color-red), 0 14px 36px rgba(255, 11, 23, 0.22);
+}
+
+.advent-cell.is-today:not(.is-opened) .door-cta-dot {
+  background-color: var(--color-red);
+  box-shadow: 0 0 0 4px rgba(255, 11, 23, 0.32);
+  animation: pulseDot 1.6s infinite;
+}
+
+.advent-cell.is-today:not(.is-opened) .advent-door--red .door-cta-dot {
+  background-color: var(--color-white);
+  box-shadow: 0 0 0 4px rgba(255, 255, 255, 0.42);
+}
+
+/* Locked State (Future Date in Calendar Mode) */
+.advent-cell.is-locked .advent-door__front {
+  filter: saturate(0.28) brightness(0.92);
+}
+
+.advent-cell.is-locked .advent-door__front::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: repeating-linear-gradient(
+    -45deg,
+    rgba(255, 255, 255, 0.05) 0px,
+    rgba(255, 255, 255, 0.05) 8px,
+    transparent 8px,
+    transparent 16px
+  );
+  pointer-events: none;
+}
+
+.advent-cell.is-shaking {
+  animation: doorShake 0.45s cubic-bezier(0.36, 0.07, 0.19, 0.97);
+}
+
+@keyframes doorShake {
+  0%, 100% { transform: translateX(0); }
+  20% { transform: translateX(-7px) rotate(-1deg); }
+  40% { transform: translateX(7px) rotate(1deg); }
+  60% { transform: translateX(-5px) rotate(-0.6deg); }
+  80% { transform: translateX(4px) rotate(0.4deg); }
+}
+
+/* Opened Card Click Area */
+.advent-cell.is-opened .advent-cell__inside {
+  cursor: pointer;
+}
+
+.advent-cell.is-opened:hover .advent-cell__inside {
+  box-shadow: var(--shadow-subtle);
+}
+
+/* ==========================================================================
+   Mascot Cat & Lead Booking Banner (Iconic макс.рф Cat + Underline Form)
+   ========================================================================== */
+
+.promo-cat-section {
+  padding: 0 0 88px;
+  scroll-margin-top: 96px;
+}
+
+.promo-cat-grid {
+  display: grid;
+  grid-template-columns: 1fr 1.15fr;
+  border: 1px solid var(--color-border);
+  background-color: var(--color-surface);
+}
+
+.promo-cat-visual {
+  position: relative;
+  background-color: var(--color-red);
+  min-height: 440px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  cursor: pointer;
+}
+
+.promo-cat-visual img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center bottom;
+  transition: transform 0.6s var(--ease-door);
+}
+
+.promo-cat-visual:hover img {
+  transform: scale(1.04);
+}
+
+.promo-cat-visual__overlay {
+  position: relative;
+  z-index: 2;
+  padding: 28px 32px;
+  color: var(--color-white);
+}
+
+.promo-cat-visual__kicker {
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  opacity: 0.9;
+  margin-bottom: 8px;
+}
+
+.promo-cat-visual__headline {
+  font-size: clamp(26px, 2.8vw, 38px);
+  font-weight: 800;
+  line-height: 0.96;
+  letter-spacing: -0.03em;
+  text-transform: uppercase;
+  max-width: 380px;
+}
+
+.promo-cat-visual__hint {
+  position: absolute;
+  bottom: 18px;
+  left: 24px;
+  z-index: 2;
+  padding: 6px 14px;
+  border-radius: var(--radius-pill);
+  background-color: rgba(51, 2, 25, 0.78);
+  color: var(--color-white);
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: uppercase;
+}
+
+.promo-cat-form-col {
+  padding: clamp(28px, 4vw, 52px);
+  background-color: var(--color-white);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.promo-cat-form-col h2 {
+  font-size: clamp(26px, 2.8vw, 40px);
+  font-weight: 500;
+  line-height: 1.02;
+  letter-spacing: -0.035em;
+  margin-bottom: 14px;
+}
+
+.promo-cat-form-col p {
+  font-size: 15px;
+  color: var(--color-text-secondary);
+  margin-bottom: 28px;
+  max-width: 460px;
+}
+
+/* Signature макс.рф Underline Inputs (_VInput) */
+.maks-form {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.maks-field {
+  position: relative;
+}
+
+.maks-field label {
+  display: block;
+  font-size: 12px;
+  color: var(--color-input-muted);
+  margin-bottom: 6px;
+}
+
+.maks-field input {
+  width: 100%;
+  height: 40px;
+  border: none;
+  border-bottom: 1px solid var(--color-border);
+  background: transparent;
+  font-size: 16px;
+  font-weight: 500;
+  color: var(--color-plum-black);
+  outline: none;
+  transition: border-color var(--transition-fast);
+}
+
+.maks-field input:hover {
+  border-bottom-color: var(--color-input-muted);
+}
+
+.maks-field input:focus {
+  border-bottom-color: var(--color-burgundy);
+}
+
+.maks-checkbox {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  font-size: 12px;
+  color: var(--color-text-secondary);
+  cursor: pointer;
+}
+
+.maks-checkbox input {
+  appearance: none;
+  -webkit-appearance: none;
+  width: 16px;
+  height: 16px;
+  border: 1px solid var(--color-border-strong);
+  border-radius: var(--radius-sharp);
+  flex-shrink: 0;
+  margin-top: 1px;
+  position: relative;
+  cursor: pointer;
+  transition: border-color 0.2s ease, background-color 0.2s ease;
+}
+
+.maks-checkbox input:checked {
+  background-color: var(--color-burgundy);
+  border-color: var(--color-burgundy);
+}
+
+.maks-checkbox input:checked::after {
+  content: '✓';
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--color-white);
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.form-success-banner {
+  padding: 16px 18px;
+  background-color: var(--color-burgundy);
+  color: var(--color-white);
+  font-size: 14px;
+  line-height: 1.4;
+  display: none;
+}
+
+.form-success-banner.is-visible {
+  display: block;
+}
+
+/* ==========================================================================
+   Prize Reveal Modal (0px Architectural Split Dialog)
+   ========================================================================== */
+
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 180;
+  background-color: var(--alpha-black-50);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.28s var(--ease-maks);
+}
+
+.modal-backdrop.is-open {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.prize-modal {
+  position: relative;
+  width: 100%;
+  max-width: 960px;
+  max-height: 92vh;
+  overflow-y: auto;
+  background-color: var(--color-white);
+  border-radius: var(--radius-sharp);
+  box-shadow: var(--shadow-modal);
+  display: grid;
+  grid-template-columns: 1fr 1.08fr;
+  transform: translateY(24px) scale(0.97);
+  transition: transform 0.36s var(--ease-door);
+}
+
+.modal-backdrop.is-open .prize-modal {
+  transform: translateY(0) scale(1);
+}
+
+.prize-modal__close {
+  position: absolute;
+  top: 0;
+  right: 0;
+  z-index: 10;
+  width: 48px;
+  height: 48px;
+  background-color: var(--color-burgundy);
+  color: var(--color-white);
+  font-size: 22px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: background-color var(--transition-fast);
+}
+
+.prize-modal__close:hover {
+  background-color: var(--color-red);
+}
+
+.prize-modal__media {
+  position: relative;
+  background-color: var(--color-burgundy);
+  min-height: 360px;
+  overflow: hidden;
+}
+
+.prize-modal__media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.prize-modal__day-badge {
+  position: absolute;
+  top: 20px;
+  left: 20px;
+  padding: 8px 14px;
+  background-color: var(--color-burgundy);
+  color: var(--color-white);
+  font-size: 12px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+}
+
+.prize-modal__value-tag {
+  position: absolute;
+  bottom: 20px;
+  left: 20px;
+  padding: 7px 14px;
+  border-radius: var(--radius-pill);
+  background-color: var(--color-red);
+  color: var(--color-white);
+  font-size: 12px;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+
+.prize-modal__content {
+  padding: 36px 36px 32px;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.prize-modal__meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  padding-right: 40px;
+}
+
+.modal-rarity-chip {
+  padding: 4px 12px;
+  border-radius: var(--radius-pill);
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  background-color: var(--color-surface);
+  color: var(--color-burgundy);
+}
+
+.modal-rarity-chip--legendary,
+.modal-rarity-chip--finale {
+  background-color: var(--color-amber);
+  color: var(--color-white);
+}
+
+.prize-modal__title {
+  font-size: clamp(24px, 2.5vw, 32px);
+  font-weight: 600;
+  line-height: 1.06;
+  letter-spacing: -0.03em;
+  color: var(--color-plum-black);
+}
+
+.prize-modal__desc {
+  font-size: 15px;
+  line-height: 1.5;
+  color: var(--color-plum-black);
+}
+
+.prize-modal__cond {
+  font-size: 12px;
+  line-height: 1.45;
+  color: var(--color-text-secondary);
+  padding-left: 12px;
+  border-left: 2px solid var(--color-red);
+}
+
+/* Promo Code Box */
+.promo-code-box {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px 16px;
+  background-color: var(--color-surface);
+  border: 1px dashed var(--color-burgundy);
+}
+
+.promo-code-box__label {
+  font-size: 10px;
+  font-weight: 700;
+  text-transform: uppercase;
+  color: var(--color-text-secondary);
+  letter-spacing: 0.04em;
+}
+
+.promo-code-box__code {
+  font-size: 17px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  color: var(--color-burgundy);
+}
+
+.prize-modal__divider {
+  height: 1px;
+  background-color: var(--color-border);
+}
+
+/* ==========================================================================
+   Slide-over Drawer: "Мои подарки"
+   ========================================================================== */
+
+.drawer-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 170;
+  background-color: var(--alpha-black-50);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.25s var(--ease-maks);
+}
+
+.drawer-backdrop.is-open {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.gifts-drawer {
+  position: fixed;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 175;
+  width: min(460px, 100vw);
+  background-color: var(--color-white);
+  display: flex;
+  flex-direction: column;
+  transform: translateX(100%);
+  transition: transform 0.35s var(--ease-door);
+  box-shadow: -16px 0 48px rgba(10, 0, 5, 0.25);
+}
+
+.gifts-drawer.is-open {
+  transform: translateX(0);
+}
+
+.gifts-drawer__head {
+  background-color: var(--color-burgundy);
+  color: var(--color-white);
+  padding: 22px 24px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.gifts-drawer__head h3 {
+  font-size: 20px;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+
+.gifts-drawer__body {
+  flex: 1;
+  overflow-y: auto;
+  padding: 20px 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.drawer-empty {
+  text-align: center;
+  padding: 56px 20px;
+  color: var(--color-text-secondary);
+}
+
+.drawer-empty strong {
+  display: block;
+  color: var(--color-plum-black);
+  font-size: 18px;
+  margin-bottom: 8px;
+}
+
+.drawer-gift-item {
+  display: grid;
+  grid-template-columns: 74px 1fr;
+  gap: 14px;
+  padding: 14px;
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border);
+  cursor: pointer;
+  transition: border-color var(--transition-fast);
+}
+
+.drawer-gift-item:hover {
+  border-color: var(--color-burgundy);
+}
+
+.drawer-gift-item img {
+  width: 74px;
+  height: 74px;
+  object-fit: cover;
+}
+
+.drawer-gift-item__day {
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  color: var(--color-red);
+  margin-bottom: 3px;
+}
+
+.drawer-gift-item__title {
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.25;
+  margin-bottom: 6px;
+}
+
+.drawer-gift-item__code {
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--color-text-secondary);
+}
+
+.gifts-drawer__foot {
+  padding: 18px 24px;
+  border-top: 1px solid var(--color-border);
+  background-color: var(--color-surface);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+/* ==========================================================================
+   Toast Notification (Bottom Right, Sharp #330219 Block matching макс.рф)
+   ========================================================================== */
+
+.toast-stack {
+  position: fixed;
+  right: 20px;
+  bottom: 20px;
+  z-index: 240;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  max-width: min(380px, calc(100vw - 40px));
+}
+
+.toast {
+  background-color: var(--color-burgundy);
+  color: var(--color-white);
+  padding: 14px 18px;
+  border-left: 4px solid var(--color-red);
+  font-size: 13px;
+  line-height: 1.35;
+  box-shadow: 0 16px 36px rgba(10, 0, 5, 0.3);
+  animation: toastIn 0.3s var(--ease-door);
+}
+
+@keyframes toastIn {
+  from { opacity: 0; transform: translateY(14px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* ==========================================================================
+   Full Deep Burgundy Footer (#330219 + Colossal Red МАКС Wordmark)
+   ========================================================================== */
+
+.site-footer {
+  background-color: var(--color-burgundy);
+  color: var(--color-white);
+  padding: 40px 0 24px;
+}
+
+.footer-contacts {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px 24px;
+  padding-bottom: 28px;
+  border-bottom: 1px solid var(--alpha-white-16);
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.footer-contacts__group {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 18px;
+}
+
+.footer-contacts__sep {
+  color: var(--color-red);
+}
+
+.footer-accordions {
+  margin: 12px 0 28px;
+}
+
+.footer-acc {
+  border-bottom: 1px solid var(--alpha-white-16);
+}
+
+.footer-acc__trigger {
+  width: 100%;
+  padding: 18px 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  color: var(--color-white);
+  font-size: clamp(16px, 1.4vw, 20px);
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: -0.01em;
+  text-align: left;
+}
+
+.footer-acc__icon {
+  transition: transform 0.25s var(--ease-maks);
+}
+
+.footer-acc.is-open .footer-acc__icon {
+  transform: rotate(180deg);
+}
+
+.footer-acc__panel {
+  display: none;
+  padding-bottom: 20px;
+  color: var(--alpha-white-72);
+  font-size: 14px;
+  line-height: 1.6;
+  max-width: 780px;
+}
+
+.footer-acc.is-open .footer-acc__panel {
+  display: block;
+}
+
+.footer-up-wrap {
+  text-align: center;
+  margin: 24px 0 32px;
+}
+
+.footer-up-btn {
+  color: var(--color-white);
+  font-size: 13px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  padding: 8px 18px;
+  border: 1px solid var(--alpha-white-24, rgba(255, 255, 255, 0.24));
+  border-radius: var(--radius-pill);
+  transition: background-color var(--transition-fast), color var(--transition-fast);
+}
+
+.footer-up-btn:hover {
+  background-color: var(--color-white);
+  color: var(--color-burgundy);
+}
+
+.footer-legal {
+  font-size: 12px;
+  color: var(--color-burgundy-soft);
+  line-height: 1.5;
+  margin-bottom: 24px;
+}
+
+.footer-wordmark {
+  width: 100%;
+  height: auto;
+  margin-bottom: 18px;
+}
+
+.footer-bottom {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  font-size: 12px;
+  color: var(--color-burgundy-soft);
+}
+
+/* ==========================================================================
+   Responsive Breakpoints
+   ========================================================================== */
+
+@media (max-width: 1180px) {
+  .advent-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+  .filter-controls {
+    grid-template-columns: 1fr 1fr;
+  }
+  .filter-actions {
+    grid-column: 1 / -1;
+  }
+  .hero__panel {
+    grid-template-columns: 1fr auto;
+  }
+  .hero__scroll-btn {
+    display: none;
+  }
+}
+
+@media (max-width: 900px) {
+  .editorial-grid,
+  .promo-cat-grid,
+  .prize-modal {
+    grid-template-columns: 1fr;
+  }
+  .milestone-nodes {
+    grid-template-columns: 1fr;
+  }
+  .advent-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .advent-cell--finale {
+    grid-column: span 2;
+  }
+  .header-island__hide-md {
+    display: none;
+  }
+  .top-ribbon__dots,
+  .top-ribbon__chevron {
+    display: none;
+  }
+  .hero__panel {
+    grid-template-columns: 1fr;
+  }
+  .hero__countdown-box {
+    justify-self: stretch;
+    min-width: 0;
+  }
+  .prize-modal__media {
+    min-height: 240px;
+  }
+}
+
+@media (max-width: 560px) {
+  .advent-grid {
+    grid-template-columns: 1fr;
+  }
+  .advent-cell--finale {
+    grid-column: span 1;
+  }
+  .filter-controls {
+    grid-template-columns: 1fr;
+  }
+  .segmented-tabs {
+    width: 100%;
+  }
+  .segmented-tab {
+    flex: 1;
+    padding: 0 10px;
+    font-size: 12px;
+  }
+  .header-island__cell {
+    padding: 0 10px;
+    font-size: 11px;
+  }
+  .header-island__brand {
+    padding: 0 11px;
+    font-size: 14px;
+  }
+  .header-island__icon-btn {
+    min-width: 32px;
+    padding: 0 7px;
+    gap: 4px;
+  }
+  .header-gift-counter {
+    min-width: 18px;
+    height: 18px;
+    padding: 0 5px;
+    font-size: 10px;
+  }
+  .site-header__inner {
+    gap: 6px;
+  }
+  .top-ribbon__center {
+    font-size: 10px;
+    gap: 6px;
+    white-space: nowrap;
+  }
+  .top-ribbon__center span:last-child {
+    display: none;
+  }
+  .header-island__cell svg {
+    display: none;
+  }
+  .prize-modal__content {
+    padding: 24px 20px;
+  }
+}
+
+/* ==========================================================================
+   PHYSICAL 3D FESTIVE LUXURY ADVENT BOX («Шкатулка МАКС» с 3D-ячейками)
+   ========================================================================== */
+
+.advent-box-shell {
+  position: relative;
+  background: linear-gradient(165deg, #2b0216 0%, #1c010e 52%, #130009 100%);
+  padding: 0 18px 22px;
+  border: 2px solid #4c0a2a;
+  box-shadow:
+    0 34px 72px rgba(28, 1, 14, 0.34),
+    inset 0 0 0 1px rgba(255, 209, 102, 0.24);
+  overflow: hidden;
+}
+
+.advent-box-shell.is-hidden {
+  display: none;
+}
+
+/* Festive Garland Pediment Across Top of the Physical Advent Box */
+.advent-box-pediment {
+  position: relative;
+  margin: 0 -18px 18px;
+  padding: 20px 24px 16px;
+  background: linear-gradient(180deg, #3c031e 0%, #240112 100%);
+  border-bottom: 1px solid rgba(255, 209, 102, 0.28);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  overflow: hidden;
+}
+
+.advent-garland-svg {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 44px;
+  pointer-events: none;
+}
+
+.garland-bulb {
+  animation: bulbTwinkle 2.4s ease-in-out infinite alternate;
+}
+
+.garland-bulb:nth-child(2n) {
+  animation-delay: 0.6s;
+}
+
+.garland-bulb:nth-child(3n) {
+  animation-delay: 1.2s;
+}
+
+@keyframes bulbTwinkle {
+  0% { opacity: 0.48; }
+  100% { opacity: 1; }
+}
+
+.advent-box-pediment__title {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: var(--color-white);
+  padding-top: 12px;
+}
+
+.advent-box-pediment__seal {
+  width: 38px;
+  height: 38px;
+  border-radius: var(--radius-circle);
+  background: radial-gradient(circle at 35% 30%, #ff4650 0%, #ff0b17 55%, #9e0010 100%);
+  border: 2px solid var(--color-gold);
+  color: var(--color-white);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 12px;
+  font-weight: 800;
+  box-shadow: 0 4px 14px rgba(255, 11, 23, 0.45);
+  flex-shrink: 0;
+}
+
+.advent-box-pediment__text strong {
+  display: block;
+  font-size: 16px;
+  font-weight: 700;
+  letter-spacing: -0.015em;
+}
+
+.advent-box-pediment__text span {
+  font-size: 12px;
+  color: var(--color-gold);
+  opacity: 0.9;
+}
+
+.advent-box-pediment__legend {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+  padding-top: 12px;
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  color: var(--alpha-white-72);
+}
+
+.legend-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.legend-dot {
+  width: 9px;
+  height: 9px;
+  border-radius: var(--radius-circle);
+}
+
+/* Dense 6-Column Asymmetric Physical Cubby Cabinet Grid (7x6 = 42 exact slots!) */
+.advent-grid--cubbies {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  grid-auto-rows: 205px;
+  grid-auto-flow: dense;
+  gap: 12px;
+  padding: 6px;
+  background-color: #110008;
+  border: 1px solid rgba(255, 209, 102, 0.16);
+}
+
+.advent-grid--cubbies .advent-cell {
+  min-height: 0;
+  height: 100%;
+  perspective: none;
+  contain: layout paint;
+}
+
+.advent-grid--cubbies .advent-cell__stage {
+  transform-style: flat;
+}
+
+/* Varied Physical Cubby Proportions (Real Advent Box Architecture!) */
+.advent-grid--cubbies .advent-cell--wide {
+  grid-column: span 2;
+}
+
+.advent-grid--cubbies .advent-cell--tall,
+.advent-grid--cubbies .advent-cell--desktop-tall {
+  grid-row: span 2;
+}
+
+.advent-grid--cubbies .advent-cell--finale {
+  grid-column: span 4;
+  grid-row: span 2;
+}
+
+/* Deep Recessed 3D Cubby Interior Walls */
+.advent-grid--cubbies .advent-cell__inside {
+  background: radial-gradient(circle at 50% 35%, #3d0622 0%, #200110 68%, #120009 100%);
+  color: var(--color-white);
+  border: 1px solid rgba(255, 209, 102, 0.32);
+  padding: 14px;
+  box-shadow:
+    inset 0 22px 28px rgba(0, 0, 0, 0.65),
+    inset 14px 0 22px rgba(0, 0, 0, 0.45),
+    inset -14px 0 22px rgba(0, 0, 0, 0.45),
+    inset 0 -14px 20px rgba(0, 0, 0, 0.5);
+}
+
+.advent-grid--cubbies .advent-cell.is-opened .advent-cell__inside {
+  border-color: rgba(255, 209, 102, 0.58);
+}
+
+.cubby-recess-frame {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 1;
+  border-top: 10px solid rgba(10, 0, 5, 0.55);
+  border-left: 8px solid rgba(10, 0, 5, 0.42);
+  border-right: 8px solid rgba(255, 209, 102, 0.06);
+  border-bottom: 8px solid rgba(255, 209, 102, 0.12);
+}
+
+.advent-grid--cubbies .advent-cell__inside-glow {
+  background: radial-gradient(
+    circle at 50% 45%,
+    rgba(255, 209, 102, 0.34),
+    rgba(255, 11, 23, 0.18) 45%,
+    transparent 74%
+  );
+}
+
+.advent-grid--cubbies .advent-cell__inside-thumb {
+  height: 76px;
+  margin: 8px 0;
+  border: 1px solid rgba(255, 209, 102, 0.3);
+  box-shadow: 0 12px 24px rgba(0, 0, 0, 0.55);
+  transform: perspective(600px) translateZ(0px);
+  transition: transform 0.35s var(--ease-door);
+}
+
+.advent-grid--cubbies .advent-cell--tall .advent-cell__inside-thumb,
+.advent-grid--cubbies .advent-cell--desktop-tall .advent-cell__inside-thumb,
+.advent-grid--cubbies .advent-cell--finale .advent-cell__inside-thumb {
+  height: 175px;
+}
+
+.advent-grid--cubbies .advent-cell--wide .advent-cell__inside-thumb {
+  height: 82px;
+}
+
+.advent-grid--cubbies .advent-cell.is-opened:hover .advent-cell__inside-thumb {
+  transform: perspective(600px) translateY(-3px) scale(1.03);
+}
+
+.advent-grid--cubbies .inside-day-tag {
+  background-color: var(--color-red);
+  font-size: 10px;
+  padding: 3px 7px;
+}
+
+.advent-grid--cubbies .inside-claimed-tag {
+  color: var(--color-gold);
+  font-size: 9px;
+}
+
+.advent-grid--cubbies .inside-prize-title {
+  color: var(--color-white);
+  font-size: 13px;
+  margin-bottom: 5px;
+}
+
+.advent-grid--cubbies .advent-cell--finale .inside-prize-title {
+  font-size: 20px;
+}
+
+.advent-grid--cubbies .inside-prize-action {
+  color: var(--color-gold);
+  font-size: 10px;
+}
+
+/* Festive Physical Door Design (Perforations, Ribbons, Bows, Holiday Ornaments) */
+.advent-grid--cubbies .advent-door__front {
+  padding: 15px 16px 14px;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.25),
+    inset 0 -3px 8px rgba(10, 0, 5, 0.38),
+    0 6px 16px rgba(0, 0, 0, 0.45);
+}
+
+/* Physical Advent Perforated Tear-Line Inset */
+.door-perforation {
+  position: absolute;
+  inset: 7px;
+  border: 1px dashed rgba(255, 255, 255, 0.34);
+  pointer-events: none;
+  z-index: 1;
+}
+
+.advent-door--frost .door-perforation,
+.advent-door--ochre .door-perforation {
+  border-color: rgba(51, 2, 25, 0.32);
+}
+
+/* Real Tactile Satin Pull-Tab on Right Edge of Every Physical Door */
+.door-pull-tab {
+  position: absolute;
+  right: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  height: 44px;
+  min-width: 28px;
+  padding: 0 7px 0 9px;
+  border-radius: 22px 0 0 22px;
+  background: linear-gradient(135deg, #ff2a36 0%, #ff0b17 55%, #b80212 100%);
+  border: 1.5px solid var(--color-gold);
+  border-right: none;
+  color: var(--color-white);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  z-index: 6;
+  cursor: grab;
+  touch-action: none;
+  box-shadow: -4px 4px 14px rgba(10, 0, 5, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.4);
+  transition: width 0.22s var(--ease-door), padding 0.22s var(--ease-door), background 0.22s ease, transform 0.2s ease;
+}
+
+.door-pull-tab__chev {
+  font-size: 15px;
+  font-weight: 800;
+  line-height: 1;
+  animation: pullNudge 1.9s ease-in-out infinite;
+}
+
+.door-pull-tab__label {
+  max-width: 0;
+  overflow: hidden;
+  opacity: 0;
+  font-size: 10px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  white-space: nowrap;
+  transition: max-width 0.25s var(--ease-door), opacity 0.2s ease;
+}
+
+.advent-cell:not(.is-locked):not(.is-opened):hover .door-pull-tab,
+.advent-cell.is-pulling .door-pull-tab {
+  padding: 0 10px 0 12px;
+  background: linear-gradient(135deg, #ffd166 0%, #f59a23 60%, #d97706 100%);
+  color: var(--color-burgundy);
+}
+
+.advent-cell:not(.is-locked):not(.is-opened):hover .door-pull-tab__label,
+.advent-cell.is-pulling .door-pull-tab__label {
+  max-width: 72px;
+  opacity: 1;
+}
+
+.advent-cell.is-locked .door-pull-tab {
+  background: rgba(25, 2, 14, 0.72);
+  border-color: rgba(255, 255, 255, 0.2);
+  color: rgba(255, 255, 255, 0.45);
+  cursor: not-allowed;
+}
+
+.advent-cell.is-locked .door-pull-tab__chev {
+  animation: none;
+}
+
+@keyframes pullNudge {
+  0%, 100% { transform: translateX(0); }
+  50% { transform: translateX(-3px); }
+}
+
+/* Live 1:1 Dragging State (Instant Zero-Lag 3D Hinge Tracking!) */
+.advent-cell.is-pulling {
+  z-index: 25;
+}
+
+.advent-cell.is-pulling .advent-door {
+  transition: none !important;
+  cursor: grabbing;
+  box-shadow: 18px 22px 44px rgba(0, 0, 0, 0.55);
+}
+
+.advent-cell.is-pulling .advent-cell__inside-glow {
+  opacity: var(--pull-progress, 0);
+  transition: none;
+}
+
+.advent-cell.is-pulling .door-perforation {
+  border-color: var(--color-gold);
+  box-shadow: 0 0 14px rgba(255, 209, 102, 0.55);
+}
+
+.advent-cell.is-pulling .door-ribbon {
+  transform: scaleX(calc(1 + var(--pull-progress, 0) * 0.14));
+  opacity: calc(1 - var(--pull-progress, 0) * 0.85);
+}
+
+.advent-cell.is-pulling .door-pull-tab {
+  cursor: grabbing;
+  transform: translateY(-50%) scale(1.06);
+}
+
+/* Touch ergonomics: allow smooth horizontal pull without accidental text selection */
+.advent-door {
+  touch-action: pan-y;
+}
+
+/* Glossy Satin Gift Ribbon & Bow Overlay on Special / Grand / Finale Doors */
+.door-ribbon {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 2;
+  overflow: hidden;
+  transition: opacity 0.35s ease, transform 0.45s ease;
+}
+
+.door-ribbon::before,
+.door-ribbon::after {
+  content: '';
+  position: absolute;
+  background: linear-gradient(
+    90deg,
+    rgba(255, 209, 102, 0.72) 0%,
+    rgba(255, 245, 205, 0.96) 50%,
+    rgba(217, 130, 24, 0.85) 100%
+  );
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.28);
+}
+
+.door-ribbon--red::before,
+.door-ribbon--red::after {
+  background: linear-gradient(
+    90deg,
+    rgba(190, 4, 18, 0.88) 0%,
+    rgba(255, 42, 54, 0.96) 50%,
+    rgba(160, 0, 14, 0.9) 100%
+  );
+}
+
+.door-ribbon::before {
+  top: 0;
+  bottom: 0;
+  left: 50%;
+  width: 14px;
+  transform: translateX(-50%);
+}
+
+.door-ribbon::after {
+  left: 0;
+  right: 0;
+  top: 50%;
+  height: 14px;
+  transform: translateY(-50%);
+}
+
+.door-ribbon__bow {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 44px;
+  height: 44px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  filter: drop-shadow(0 4px 10px rgba(0, 0, 0, 0.42));
+}
+
+.advent-cell.is-opened .door-ribbon {
+  opacity: 0;
+  transform: scale(1.25);
+}
+
+/* Festive Holiday Ornament & Twinkle Accents */
+.door-festive-ornament {
+  width: 38px;
+  height: 38px;
+  flex-shrink: 0;
+  filter: drop-shadow(0 4px 10px rgba(0, 0, 0, 0.22));
+  transition: transform 0.35s var(--ease-door);
+}
+
+.advent-cell--tall .door-festive-ornament,
+.advent-cell--finale .door-festive-ornament {
+  width: 58px;
+  height: 58px;
+}
+
+.advent-cell:not(.is-locked):hover .door-festive-ornament {
+  transform: scale(1.16) rotate(-7deg);
+}
+
+.advent-grid--cubbies .advent-door__center {
+  padding-right: 26px;
+}
+
+.advent-grid--cubbies .advent-door__top,
+.advent-grid--cubbies .advent-door__center,
+.advent-grid--cubbies .advent-door__bottom {
+  z-index: 3;
+}
+
+.advent-grid--cubbies .door-number {
+  font-size: clamp(42px, 3.3vw, 54px);
+  text-shadow: 0 3px 12px rgba(0, 0, 0, 0.24);
+}
+
+.advent-grid--cubbies .advent-cell--tall .door-number,
+.advent-grid--cubbies .advent-cell--wide .door-number {
+  font-size: clamp(54px, 4.4vw, 72px);
+}
+
+.advent-grid--cubbies .advent-cell--finale .door-number {
+  font-size: clamp(78px, 6.4vw, 108px);
+}
+
+.advent-grid--cubbies .door-rarity-pill {
+  font-size: 9px;
+  padding: 3px 8px;
+}
+
+.advent-grid--cubbies .door-date-meta {
+  font-size: 10px;
+}
+
+.advent-grid--cubbies .door-cta-hint {
+  font-size: 10px;
+}
+
+.advent-grid--cubbies .door-handle {
+  width: 22px;
+  height: 22px;
+  font-size: 11px;
+}
+
+/* Golden Holiday Glow Around Today & Finale Cubbies */
+.advent-grid--cubbies .advent-cell.is-today:not(.is-opened) .advent-door__front {
+  box-shadow:
+    inset 0 0 0 2px var(--color-gold),
+    0 0 26px rgba(255, 209, 102, 0.45);
+}
+
+.advent-grid--cubbies .advent-cell--finale:not(.is-opened) .advent-door__front {
+  box-shadow:
+    inset 0 0 0 2px var(--color-gold),
+    0 0 34px rgba(255, 11, 23, 0.45);
+}
+
+/* Festive Floating Sparkles on Grand / Finale Doors */
+.door-twinkle {
+  position: absolute;
+  width: 10px;
+  height: 10px;
+  pointer-events: none;
+  z-index: 3;
+  animation: twinkleStar 2.2s ease-in-out infinite;
+}
+
+.door-twinkle--1 { top: 22%; right: 20%; animation-delay: 0s; }
+.door-twinkle--2 { bottom: 26%; left: 26%; animation-delay: 0.9s; }
+
+@keyframes twinkleStar {
+  0%, 100% { transform: scale(0.55) rotate(0deg); opacity: 0.45; }
+  50% { transform: scale(1.15) rotate(45deg); opacity: 1; }
+}
+
+/* Responsive Overrides for Physical Asymmetric 3D Bento Cubby Box */
+@media (max-width: 1180px) {
+  .advent-grid--cubbies {
+    grid-template-columns: repeat(4, 1fr);
+    grid-auto-rows: 200px;
+  }
+  .advent-grid--cubbies .advent-cell--finale {
+    grid-column: span 2;
+    grid-row: span 2;
+  }
+}
+
+@media (max-width: 780px) {
+  /* Keep true asymmetric architectural 2-column Bento Advent Box on phones (NO boring 1-col list!) */
+  .advent-box-shell {
+    padding: 0 10px 14px;
+  }
+  .advent-box-pediment {
+    margin: 0 -10px 14px;
+    padding: 20px 14px 14px;
+  }
+  .advent-box-pediment__text strong {
+    font-size: 15px;
+  }
+  .advent-box-pediment__text span {
+    font-size: 11px;
+  }
+  .advent-box-pediment__legend {
+    gap: 8px 12px;
+    font-size: 10px;
+    padding-top: 4px;
+  }
+  /* Sleek horizontal swipeable category chips on mobile */
+  .advent-box-shell .chips-row {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+    padding-bottom: 4px;
+  }
+  .advent-box-shell .chips-row::-webkit-scrollbar {
+    display: none;
+  }
+  .advent-box-shell .maks-chip {
+    flex-shrink: 0;
+    height: 31px;
+    padding: 0 13px;
+    font-size: 12px;
+  }
+  /* Asymmetric 2-col Bento Cabinet: 2x1 wide ribbons + alternating 1x2 tall towers + 1x1 squares + 2x2 Grand Finale! */
+  .advent-grid--cubbies {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-auto-rows: 158px;
+    gap: 8px;
+    padding: 5px;
+  }
+  .advent-grid--cubbies .advent-cell--desktop-tall {
+    grid-row: span 1;
+  }
+  .advent-grid--cubbies .advent-cell--tall,
+  .advent-grid--cubbies .advent-cell--mobile-tall {
+    grid-row: span 2;
+  }
+  .advent-grid--cubbies .advent-cell--wide {
+    grid-column: span 2;
+    grid-row: span 1;
+  }
+  .advent-grid--cubbies .advent-cell--finale {
+    grid-column: span 2;
+    grid-row: span 2;
+  }
+  /* Compact crisp interior styling for opened mobile cubbies (Android-friendly light shadow!) */
+  .advent-grid--cubbies .advent-cell__inside {
+    padding: 10px;
+    box-shadow: inset 0 8px 14px rgba(0, 0, 0, 0.45);
+  }
+  .scratch-coin-cursor {
+    box-shadow: none;
+  }
+  .advent-grid--cubbies .advent-cell__inside-thumb {
+    height: 54px;
+    margin: 5px 0;
+  }
+  .advent-grid--cubbies .advent-cell--wide .advent-cell__inside-thumb {
+    height: 62px;
+  }
+  .advent-grid--cubbies .advent-cell--tall .advent-cell__inside-thumb,
+  .advent-grid--cubbies .advent-cell--mobile-tall .advent-cell__inside-thumb,
+  .advent-grid--cubbies .advent-cell--finale .advent-cell__inside-thumb {
+    height: 152px;
+  }
+  .advent-grid--cubbies .inside-prize-badge {
+    font-size: 9px;
+    padding: 2px 7px;
+    margin-bottom: 4px;
+  }
+  .advent-grid--cubbies .inside-prize-title {
+    font-size: 11.5px;
+    line-height: 1.15;
+    margin-bottom: 3px;
+  }
+  .advent-grid--cubbies .advent-cell--wide .inside-prize-title,
+  .advent-grid--cubbies .advent-cell--finale .inside-prize-title {
+    font-size: 15px;
+  }
+  .advent-grid--cubbies .inside-prize-action {
+    font-size: 9px;
+  }
+}
+
+/* ==========================================================================
+   SCRATCH-OFF METALLIC FOIL ADVENT CARDS (Real Canvas 2D Scratch Layer)
+   ========================================================================== */
+
+.scratch-layer {
+  position: absolute;
+  inset: 0;
+  z-index: 6;
+  display: block;
+  overflow: hidden;
+  touch-action: none;
+  -webkit-tap-highlight-color: transparent;
+  transition: opacity 0.52s var(--ease-door), transform 0.52s var(--ease-door), visibility 0s linear 0s;
+}
+
+/* Clean Unscaled 1:1 Native iOS Switch Layer Covering Every Scratch Card
+   Zero scaling, zero transform interference -> uninterrupted Apple Taptic Engine */
+.ios-switch-matrix {
+  position: absolute;
+  inset: 0;
+  z-index: 8;
+  display: flex;
+  flex-wrap: wrap;
+  align-content: flex-start;
+  justify-content: flex-start;
+  overflow: hidden;
+  touch-action: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.ios-switch-matrix input[type='checkbox'] {
+  flex: 0 0 auto;
+  margin: 0;
+  padding: 0;
+  opacity: 0.01;
+  touch-action: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+body.haptics-disabled .ios-switch-matrix,
+.advent-cell.is-opened .ios-switch-matrix,
+.advent-cell.is-locked .ios-switch-matrix {
+  display: none;
+}
+
+.header-haptic-label {
+  position: relative;
+  overflow: hidden;
+  cursor: pointer;
+}
+
+.header-haptic-switch {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0.001;
+  margin: 0;
+  cursor: pointer;
+}
+
+.advent-cell.is-opened .scratch-layer {
+  opacity: 0;
+  transform: scale(1.04);
+  visibility: hidden;
+  pointer-events: none;
+  transition: opacity 0.52s var(--ease-door), transform 0.52s var(--ease-door), visibility 0s linear 0.54s;
+}
+
+.scratch-canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+  cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='13' fill='%23ffd166' stroke='%23330219' stroke-width='2.5'/%3E%3Ccircle cx='16' cy='16' r='9' fill='none' stroke='%23ffffff' stroke-opacity='0.75' stroke-width='1.2' stroke-dasharray='3 2'/%3E%3Ctext x='16' y='20' text-anchor='middle' font-family='sans-serif' font-size='11' font-weight='800' fill='%23330219'%3E%E2%82%BD%3C/text%3E%3C/svg%3E") 16 16, crosshair;
+}
+
+.advent-cell.is-locked .scratch-canvas {
+  cursor: not-allowed;
+}
+
+/* Shimmering Holographic Light Sweep Across Unscratched Foil */
+.scratch-sheen {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 7;
+  background: linear-gradient(
+    118deg,
+    transparent 24%,
+    rgba(255, 255, 255, 0.24) 47%,
+    rgba(255, 209, 102, 0.16) 53%,
+    transparent 74%
+  );
+  transform: translateX(-135%);
+  transition: transform 0.85s var(--ease-door);
+}
+
+.advent-cell:not(.is-locked):not(.is-opened):hover .scratch-sheen {
+  transform: translateX(135%);
+}
+
+/* Live Scratch Progress Meter Along Bottom of Active Cell */
+.scratch-meter {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 5px;
+  background: rgba(17, 0, 8, 0.55);
+  z-index: 8;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.2s ease;
+}
+
+.advent-cell.is-scratching .scratch-meter {
+  opacity: 1;
+}
+
+.scratch-meter__fill {
+  height: 100%;
+  width: 100%;
+  transform: scaleX(0);
+  transform-origin: left center;
+  background: linear-gradient(90deg, var(--color-red) 0%, var(--color-gold) 100%);
+  will-change: transform;
+}
+
+/* Subtle Golden Ring Highlight While Actively Scratching */
+.advent-cell.is-scratching .scratch-layer {
+  box-shadow: inset 0 0 0 2px var(--color-gold);
+}
+
+/* Accessible Quick-Scratch Button (Visible on Keyboard Focus / Subtle Corner Helper) */
+.scratch-quick-btn {
+  position: absolute;
+  right: 10px;
+  bottom: 10px;
+  z-index: 9;
+  height: 24px;
+  padding: 0 9px;
+  border-radius: var(--radius-pill);
+  background: rgba(17, 0, 8, 0.72);
+  border: 1px solid rgba(255, 209, 102, 0.45);
+  color: var(--color-gold);
+  font-size: 9px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  opacity: 0;
+  transition: opacity 0.2s ease, background-color 0.2s ease, color 0.2s ease;
+}
+
+.advent-cell:not(.is-locked):not(.is-opened):hover .scratch-quick-btn,
+.scratch-quick-btn:focus-visible {
+  opacity: 0.92;
+}
+
+.scratch-quick-btn:hover {
+  background: var(--color-gold);
+  color: var(--color-burgundy);
+  opacity: 1;
+}
+
+.advent-cell.is-opened .scratch-quick-btn,
+.advent-cell.is-locked .scratch-quick-btn {
+  display: none;
+}
+
+/* Ensure subtle today pulse works cleanly on scratch cards */
+.advent-grid--cubbies .advent-cell.is-today:not(.is-opened) .scratch-layer {
+  box-shadow: inset 0 0 0 2px var(--color-gold), 0 0 26px rgba(255, 209, 102, 0.45);
+}
+
+.advent-grid--cubbies .advent-cell--finale:not(.is-opened) .scratch-layer {
+  box-shadow: inset 0 0 0 2px var(--color-gold), 0 0 34px rgba(255, 11, 23, 0.45);
+}
+
+/* ==========================================================================
+   BRANDED 3D МАКС SCRATCH COINS + HOLOGRAPHIC METALLIC FOIL SHEEN
+   ========================================================================== */
+
+:root {
+  --holo-x: 50%;
+  --holo-y: 50%;
+  --holo-angle: 125deg;
+}
+
+.scratch-holo {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 7;
+  opacity: 0.42;
+  background:
+    radial-gradient(
+      circle at var(--holo-x) var(--holo-y),
+      rgba(255, 245, 205, 0.45) 0%,
+      rgba(255, 209, 102, 0.14) 30%,
+      transparent 68%
+    ),
+    linear-gradient(
+      var(--holo-angle),
+      transparent 22%,
+      rgba(255, 255, 255, 0.18) 50%,
+      transparent 76%
+    );
+  transition: opacity 0.25s ease;
+}
+
+@media (hover: none), (max-width: 780px) {
+  .scratch-holo {
+    display: none;
+  }
+}
+
+.advent-cell.is-opened .scratch-holo,
+.advent-cell.is-locked .scratch-holo {
+  opacity: 0;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .advent-cell:not(.is-locked):not(.is-opened) .scratch-canvas {
+    cursor: none;
+  }
+}
+
+.scratch-coin-cursor {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 230;
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  pointer-events: none;
+  opacity: 0;
+  transform: translate3d(-120px, -120px, 0);
+  transition: opacity 0.12s ease;
+  box-shadow: 0 10px 18px rgba(10, 0, 5, 0.44);
+  contain: layout style;
+  will-change: transform;
+}
+
+.scratch-coin-cursor img {
+  width: 100%;
+  height: 100%;
+  display: block;
+  border-radius: 50%;
+}
+
+.scratch-coin-cursor.is-active {
+  opacity: 1;
+}
+
+.scratch-coin-cursor.is-pressing {
+  box-shadow: 0 4px 10px rgba(10, 0, 5, 0.52);
+}
+
+.scratch-coin-cursor.is-pressing img {
+  transform: scale(0.92);
+}
+
+.coin-tray {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding-top: 10px;
+}
+
+.coin-tray__label {
+  font-size: 10px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--alpha-white-72);
+  margin-right: 2px;
+}
+
+.coin-pick-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 10px 4px 4px;
+  border-radius: var(--radius-pill);
+  background: rgba(255, 255, 255, 0.07);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  color: var(--color-white);
+  font-size: 10.5px;
+  font-weight: 700;
+  transition: border-color 0.2s ease, background-color 0.2s ease, transform 0.2s var(--ease-door);
+}
+
+.coin-pick-btn img {
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  transition: transform 0.55s var(--ease-door);
+}
+
+.coin-pick-btn:hover {
+  border-color: var(--color-gold);
+  background: rgba(255, 209, 102, 0.14);
+}
+
+.coin-pick-btn.is-selected {
+  border-color: var(--color-gold);
+  background: rgba(255, 209, 102, 0.22);
+  color: var(--color-gold);
+  box-shadow: 0 0 14px rgba(255, 209, 102, 0.28);
+}
+
+.coin-pick-btn.is-flipping img {
+  transform: perspective(200px) rotateY(360deg) scale(1.15);
+}
+
+@media (max-width: 780px) {
+  .coin-tray {
+    width: 100%;
+    overflow-x: auto;
+    padding-top: 4px;
+    scrollbar-width: none;
+  }
+  .coin-tray::-webkit-scrollbar {
+    display: none;
+  }
+  .coin-pick-btn {
+    flex-shrink: 0;
+  }
+  .scratch-coin-cursor {
+    width: 58px;
+    height: 58px;
+  }
+}

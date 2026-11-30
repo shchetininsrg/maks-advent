@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" width="800" height="600">
+  <defs>
+    <linearGradient id="smBg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#330219"/>
+      <stop offset="100%" stop-color="#17000b"/>
+    </linearGradient>
+    <radialGradient id="redGlow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#ff0b17" stop-opacity="0.55"/>
+      <stop offset="60%" stop-color="#ff0b17" stop-opacity="0.1"/>
+      <stop offset="100%" stop-color="#ff0b17" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="plinth" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.12"/>
+      <stop offset="100%" stop-color="#ffffff" stop-opacity="0.03"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="600" fill="url(#smBg)"/>
+  <circle cx="400" cy="295" r="240" fill="url(#redGlow)"/>
+  <!-- Subtle architectural chevron motif > X < -->
+  <g stroke="#ffffff" stroke-opacity="0.08" stroke-width="1.5" fill="none">
+    <path d="M40 40 H760 V560 H40 Z"/>
+    <path d="M120 40 L400 300 L680 40"/>
+    <path d="M120 560 L400 300 L680 560"/>
+  </g>
+  <!-- Smart Home Architectural Plinth -->
+  <rect x="140" y="395" width="520" height="90" fill="url(#plinth)" stroke="#ffffff" stroke-opacity="0.18" stroke-width="1.5"/>
+  <!-- Smart Speaker Cylinder -->
+  <g transform="translate(215, 225)">
+    <rect x="0" y="0" width="110" height="170" fill="#0a0005" stroke="#ffffff" stroke-opacity="0.22" stroke-width="1.5"/>
+    <rect x="0" y="0" width="110" height="14" fill="#ff0b17"/>
+    <g stroke="#ffffff" stroke-opacity="0.12" stroke-width="1">
+      <line x1="18" y1="36" x2="92" y2="36"/>
+      <line x1="18" y1="52" x2="92" y2="52"/>
+      <line x1="18" y1="68" x2="92" y2="68"/>
+      <line x1="18" y1="84" x2="92" y2="84"/>
+      <line x1="18" y1="100" x2="92" y2="100"/>
+      <line x1="18" y1="116" x2="92" y2="116"/>
+      <line x1="18" y1="132" x2="92" y2="132"/>
+      <line x1="18" y1="148" x2="92" y2="148"/>
+    </g>
+  </g>
+  <!-- Center Smart Climate & Home Hub Dial -->
+  <g transform="translate(400, 290)">
+    <circle cx="0" cy="0" r="96" fill="#0a0005" stroke="#ffffff" stroke-opacity="0.28" stroke-width="2"/>
+    <circle cx="0" cy="0" r="76" fill="none" stroke="#ff0b17" stroke-width="5" stroke-dasharray="340 140"/>
+    <circle cx="0" cy="0" r="58" fill="#1f010f" stroke="#ffffff" stroke-opacity="0.12" stroke-width="1.5"/>
+    <text x="0" y="8" text-anchor="middle" fill="#ffffff" font-family="sans-serif" font-size="34" font-weight="700">22.5°</text>
+    <text x="0" y="30" text-anchor="middle" fill="#f59a23" font-family="sans-serif" font-size="11" font-weight="700" letter-spacing="2">SMART МАКС</text>
+  </g>
+  <!-- Minimalist Espresso / Tech Module -->
+  <g transform="translate(525, 255)">
+    <rect x="0" y="0" width="95" height="140" fill="#f7f7f7"/>
+    <rect x="0" y="0" width="95" height="32" fill="#0a0005"/>
+    <circle cx="24" cy="16" r="5" fill="#ff0b17"/>
+    <circle cx="44" cy="16" r="5" fill="#f59a23"/>
+    <rect x="18" y="64" width="59" height="58" fill="#330219"/>
+    <rect x="30" y="80" width="35" height="42" fill="#ff0b17"/>
+  </g>
+  <!-- Crisp geometric sparkles -->
+  <g fill="#f59a23">
+    <path d="M165 130 L170 145 L185 150 L170 155 L165 170 L160 155 L145 150 L160 145 Z"/>
+    <path d="M645 145 L649 156 L660 160 L649 164 L645 175 L641 164 L630 160 L641 156 Z" fill="#ff0b17"/>
+  </g>
+</svg>
