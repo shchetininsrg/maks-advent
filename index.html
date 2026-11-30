@@ -78,35 +78,6 @@
         <a href="tel:+73452539845" class="header-island__cell header-island__hide-md">+7 (3452) 53-98-45</a>
         <button
           type="button"
-          class="header-island__icon-btn is-active"
-          id="toggle-snow-btn"
-          title="Включить / выключить снегопад"
-          aria-label="Переключить снегопад"
-        >
-          <span aria-hidden="true">❄</span>
-          <span class="header-island__hide-md">Снег</span>
-        </button>
-        <button
-          type="button"
-          class="header-island__icon-btn is-active"
-          id="toggle-sound-btn"
-          title="Включить / выключить звук эффектов"
-          aria-label="Переключить звук"
-        >
-          <span aria-hidden="true">♪</span>
-          <span class="header-island__hide-md">Звук</span>
-        </button>
-        <label
-          class="header-island__icon-btn is-active header-haptic-label"
-          id="toggle-haptic-btn"
-          title="Включить / выключить вибрацию (iPhone Taptic / Android)"
-        >
-          <input type="checkbox" switch checked class="header-haptic-switch" id="header-haptic-input" aria-label="Переключить вибрацию" />
-          <span aria-hidden="true">📳</span>
-          <span class="header-island__hide-md">Вибро</span>
-        </label>
-        <button
-          type="button"
           class="header-island__icon-btn"
           id="open-drawer-btn"
           aria-label="Открыть коллекцию полученных подарков"
@@ -118,12 +89,18 @@
     </div>
   </header>
 
-  <!-- Hero Section (Winter МАКС Architecture + Colossal Red МАКС Wordmark) -->
-  <section class="hero" id="top">
+  <!-- Hero Section (Official макс.рф Architectural Render + Colossal Red МАКС Wordmark) -->
+  <section class="hero hero--official-maks" id="top">
     <div class="hero__bg">
       <img
-        src="assets/images/hero-winter-maks.jpg"
-        alt="Зимний фасад Квартала МАКС в Тюменской слободе с новогодними огнями в окнах"
+        src="assets/images/hero-maks-bg.jpg"
+        alt="Небо над Кварталом МАКС в Тюменской слободе"
+      />
+    </div>
+    <div class="hero__render-cutout" aria-hidden="true">
+      <img
+        src="assets/images/hero-maks-official.webp"
+        alt="Официальный рендер Квартала МАКС в Тюменской слободе"
       />
     </div>
 
@@ -198,7 +175,7 @@
     </div>
   </section>
 
-  <!-- Asymmetric Editorial Intro & Milestone Progress Strip -->
+  <!-- Asymmetric Editorial Intro -->
   <section class="intro-section">
     <div class="container">
       <div class="editorial-grid">
@@ -209,98 +186,15 @@
           умный дом и комплименты от ресторанной группы «Максим».
         </p>
       </div>
-
-      <div class="milestone-strip">
-        <div class="milestone-strip__head">
-          <div class="milestone-strip__title">Ваш прогресс в адвент-календаре</div>
-          <div class="milestone-strip__stats">
-            <span>Открыто: <strong id="opened-count">0 из 31</strong></span>
-            <span>Забронировано: <strong id="claimed-count">0</strong></span>
-          </div>
-        </div>
-
-        <div class="progress-track" role="progressbar" aria-label="Прогресс открытых дней">
-          <div class="progress-track__fill" id="progress-fill"></div>
-        </div>
-
-        <div class="milestone-nodes">
-          <div class="milestone-node" data-milestone="5">
-            <div class="milestone-node__count">05</div>
-            <div class="milestone-node__text">
-              <span>5 открытых окон</span>
-              Статус «Сосед МАКС» и приоритетная бронь
-            </div>
-          </div>
-          <div class="milestone-node" data-milestone="15">
-            <div class="milestone-node__count">15</div>
-            <div class="milestone-node__text">
-              <span>15 открытых окон</span>
-              Секретный абонемент на кофе в лобби
-            </div>
-          </div>
-          <div class="milestone-node" data-milestone="31">
-            <div class="milestone-node__count">31</div>
-            <div class="milestone-node__text">
-              <span>Все 31 день</span>
-              Билет на розыгрыш 1 000 000 ₽ на квартиру
-            </div>
-          </div>
-        </div>
-      </div>
     </div>
   </section>
 
-  <!-- Main 31-Day Advent Calendar Section (Filters + 3D Architectural Grid) -->
+  <!-- Main 31-Day Advent Calendar Section -->
   <section class="calendar-section" id="calendar">
     <div class="container">
       <div class="calendar-header">
         <h2 class="calendar-header__title">Скретч-шкатулка МАКС</h2>
         <span class="calendar-header__meta">Декабрь · 31 скретч-ячейка</span>
-      </div>
-
-      <!-- Filter Bar matching макс.рф /properties/flats -->
-      <div class="filter-controls">
-        <div>
-          <span class="control-group__label">Режим открытия ячеек</span>
-          <div class="segmented-tabs" id="mode-tabs" role="tablist">
-            <button type="button" class="segmented-tab is-active" data-mode="demo">
-              Демо-доступ: все 31
-            </button>
-            <button type="button" class="segmented-tab" data-mode="calendar">
-              По календарю
-            </button>
-          </div>
-        </div>
-
-        <div class="date-simulator">
-          <label class="control-group__label" for="day-slider">
-            Текущая дата декабря (симулятор)
-          </label>
-          <div class="date-simulator__box">
-            <span>1 дек</span>
-            <span class="date-simulator__value" id="day-slider-label">15 декабря</span>
-            <span>31 дек</span>
-          </div>
-          <input
-            type="range"
-            id="day-slider"
-            class="date-simulator__range"
-            min="1"
-            max="31"
-            value="15"
-            aria-label="Симуляция дня декабря"
-          />
-        </div>
-
-        <div class="filter-actions">
-          <button type="button" class="maks-btn maks-btn--white" id="reset-progress-btn">
-            Сбросить
-          </button>
-          <button type="button" class="maks-btn maks-btn--bordo" id="filter-random-btn">
-            <span class="maks-btn__dot"></span>
-            <span>Открыть сюрприз</span>
-          </button>
-        </div>
       </div>
 
       <!-- V3 CRIMSON VELVET & CHAMPAGNE GOLD POSTAGE-STAMP ADVENT BOARD -->
@@ -313,35 +207,6 @@
               <span>Стирайте красные и золотые марки монеткой — под каждой спрятан подарок</span>
             </div>
           </div>
-          <div class="grid-status-bar" style="color: rgba(248, 232, 200, 0.78); border-bottom: none; padding: 0; margin: 0; gap: 16px;">
-            <span id="mode-hint-label">Демо-режим: доступны все 31 день</span>
-            <span>Показано: <strong id="grid-count-label" style="color:#fff6e6">31 ячейка</strong></span>
-          </div>
-        </div>
-
-        <!-- Promo Filter Chips -->
-        <div class="chips-row" id="category-chips">
-          <button type="button" class="maks-chip is-selected" data-filter="all">
-            ● Все 31 ячейка
-          </button>
-          <button type="button" class="maks-chip" data-filter="grand">
-            ✦ Главные призы
-          </button>
-          <button type="button" class="maks-chip" data-filter="discount">
-            ● Выгода на квартиру
-          </button>
-          <button type="button" class="maks-chip" data-filter="renovation">
-            ✦ Ремонт и дизайн
-          </button>
-          <button type="button" class="maks-chip" data-filter="gift">
-            🎁 Подарки и техника
-          </button>
-          <button type="button" class="maks-chip" data-filter="hospitality">
-            ☕ Сервис и «Максим»
-          </button>
-          <button type="button" class="maks-chip" data-filter="opened">
-            ✓ Открытые
-          </button>
         </div>
 
         <!-- 31 Exact 7×8 Crimson & Champagne-Gold Stamp/Notched Scratch Cards -->
@@ -354,7 +219,7 @@
   <section class="promo-cat-section" id="vip-form">
     <div class="container">
       <div class="promo-cat-grid">
-        <div class="promo-cat-visual" id="mascot-cat-card" role="button" tabindex="0" aria-label="Нажать на кота МАКС для праздничного салюта">
+        <div class="promo-cat-visual" id="mascot-cat-card">
           <img
             src="assets/images/mascot-cat-santa.jpg"
             alt="Рыжий кот в белой строительной каске и новогоднем колпаке на красном фоне"
@@ -363,7 +228,6 @@
             <div class="promo-cat-visual__kicker">Новогодний максимум · Квартал МАКС</div>
             <div class="promo-cat-visual__headline">Ремонт, паркинг и скидки под ёлку!</div>
           </div>
-          <div class="promo-cat-visual__hint">✦ Кликните на кота для спецэффекта</div>
         </div>
 
         <div class="promo-cat-form-col">

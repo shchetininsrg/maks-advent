@@ -1408,27 +1408,6 @@
     document.getElementById('close-drawer-btn')?.addEventListener('click', closeDrawer);
     drawerBackdropEl?.addEventListener('click', closeDrawer);
 
-    // Mascot Cat Easter Egg
-    const catVisual = document.getElementById('mascot-cat-card');
-    if (catVisual) {
-      catVisual.addEventListener('click', (e) => {
-        catClicks++;
-        if (window.MaksHaptics) window.MaksHaptics.pop('special');
-        window.MaksAudio.playDoorOpen(catClicks % 3 === 0 ? 'finale' : 'special');
-        window.MaksFX.spawnConfettiBurst(
-          e.clientX || window.innerWidth * 0.3,
-          e.clientY || window.innerHeight * 0.5,
-          catClicks % 3 === 0 ? 'legendary' : 'special'
-        );
-        const phrases = [
-          '🐱 Кот МАКС желает вам уютной квартиры в новом году!',
-          '🪙 Мур-максимум! Сотрите большую скретч-ячейку 31 декабря — там суперприз!',
-          '👷‍♂️ Кот в каске проверил стройку: фольга блестит, подарки на месте!'
-        ];
-        showToast(phrases[(catClicks - 1) % phrases.length]);
-      });
-    }
-
     // Bottom VIP Consultation Form
     const vipForm = document.getElementById('vip-booking-form');
     const vipSuccess = document.getElementById('vip-booking-success');

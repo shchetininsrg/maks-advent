@@ -1,3 +1,52 @@
+/* Official макс.рф Layered Hero Render (Sky -> Giant МАКС Wordmark -> Building Cutout -> CTA Panel) */
+.hero--official-maks .hero__bg {
+  z-index: 0;
+}
+
+.hero--official-maks .hero__bg::after {
+  background: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.08) 0%,
+    rgba(51, 2, 25, 0.04) 45%,
+    rgba(10, 0, 5, 0.65) 100%
+  );
+}
+
+.hero--official-maks .hero__top {
+  z-index: 1;
+}
+
+.hero__render-cutout {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.hero__render-cutout img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center bottom;
+}
+
+.hero__render-cutout::after {
+  content: '';
+  position: absolute;
+  inset: 55% 0 0 0;
+  background: linear-gradient(180deg, transparent 0%, rgba(16, 1, 8, 0.78) 100%);
+}
+
+.hero--official-maks .hero__bottom {
+  z-index: 4;
+}
+
+/* Remove clickable cursor on mascot cat card */
+.promo-cat-visual {
+  cursor: default;
+}
+
 /* ==========================================================================
    КВАРТАЛ МАКС · V3 CRIMSON STAMP EDITION
    Luxury Matte Crimson Velvet Paper & Champagne Gold Postage-Stamp Advent Box
