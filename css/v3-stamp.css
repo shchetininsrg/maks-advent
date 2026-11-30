@@ -118,7 +118,7 @@
   flex-shrink: 0;
 }
 
-.stamp-box-head__title strong {
+.stamp-box-head__title > div > strong {
   display: block;
   font-size: clamp(16px, 1.8vw, 22px);
   font-weight: 700;
@@ -126,7 +126,7 @@
   color: #fff6e6;
 }
 
-.stamp-box-head__title span {
+.stamp-box-head__title > div > span {
   display: block;
   font-size: 12px;
   color: rgba(248, 232, 200, 0.78);
